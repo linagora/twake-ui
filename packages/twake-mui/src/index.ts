@@ -76,6 +76,8 @@ export { default as BottomSheetHeader } from './components/BottomSheet/BottomShe
 export { default as BottomSheetTitle } from './components/BottomSheet/BottomSheetTitle.js'
 export { default as Chip } from './components/Chip/index.js'
 export { default as ColorList } from './components/ColorList/index.js'
+export { default as ColorPickerCustom } from './components/ColorPickerCustom/index.js'
+export type { ColorPickerCustomProps } from './components/ColorPickerCustom/index.js'
 export { default as Dialog } from './components/Dialog/index.js'
 export { default as StandardDialog } from './components/Dialogs/StandardDialog.js'
 export { default as DialogCloseButton } from './components/Dialogs/DialogCloseButton.js'
