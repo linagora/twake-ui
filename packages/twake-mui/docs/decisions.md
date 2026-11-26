@@ -79,3 +79,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: JF-Cozy (front-end developer), [review comment](https://github.com/linagora/twake-ui/pull/282#discussion_r4736342535)
 - Why: `SaveToDriveButton` renders `AddToCloud`, which does not exist before 3.1.0 and keeps a fixed colour until 3.2.1.
 - Scope: the peer dependencies of the package; apps upgrade twake-icons together with twake-mui.
+
+## 2026-11-26, [UX] A saved file opens in Drive when the app can open it
+
+- Decision: in `SaveToDriveButton`, `saved` is a "See in Drive" button when the app passes `onOpen`, and a "File saved to your Drive" button that does nothing (`aria-disabled`, like while it saves) without it.
+- Decided by: Crash-- (CTO), 2026-11-26, [Crash--/twake-mail-frontend#1203](https://github.com/Crash--/twake-mail-frontend/pull/1203)
+- Why: Twake Mail opens the saved file in Drive; Twake Calendar only shows that it is saved.
+- Scope: `SaveToDriveButton`.
+
+## 2026-11-26, [UX] SaveToDriveButton keeps the focus while it saves
+
+- Decision: while it saves, `SaveToDriveButton` is `aria-disabled` and ignores clicks, instead of using the `loading` of MUI's `IconButton`.
+- Decided by: Crash-- (CTO), 2026-11-26, [Crash--/twake-ui#47](https://github.com/Crash--/twake-ui/pull/47)
+- Why: MUI 9.6 renders `disabled={disabled || loading}` ([`IconButton.js#L209`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/IconButton/IconButton.js#L209)), and a disabled button loses the focus the user just put on it.
+- Scope: `SaveToDriveButton`.
