@@ -65,3 +65,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: a cut label, in a menu capped at 320 px for example, could not be read in full anywhere. A native title rather than the `Tooltip` of twake-mui: it costs nothing on a long list, where a `Tooltip` per row would mount a component each.
 - Scope: desktop with a pointer; touch, keyboard focus and disabled rows show no title. `ListItemText`, and the menus and lists that render it.
+
+## 2026-11-27, [Tech] Menu and Popover follow the size of their content
+
+- Decision: the package exports its own `Menu` and `Popover`, the ones of MUI placed again (`updatePosition`) each time their paper changes size, and its components use them.
+- Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
+- Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
+- Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
