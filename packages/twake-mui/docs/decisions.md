@@ -58,3 +58,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: JF-Cozy (front-end developer), [review comment](https://github.com/linagora/twake-ui/pull/290#discussion_r4737735632)
 - Why: with an older twake-css the `avatar` and `colorList` roles are empty, MUI emits no variable for them, and every named Avatar and ColorList throws at render, in every scheme.
 - Scope: the peer dependencies of the package; apps upgrade twake-css together with twake-mui.
+
+## 2026-11-27, [UX] A cut list text shows in full on hover
+
+- Decision: when the primary or secondary text of `ListItemText` is cut, hovering it shows the whole text as the native title; a text that fits gets no title.
+- Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
+- Why: a cut label, in a menu capped at 320 px for example, could not be read in full anywhere. A native title rather than the `Tooltip` of twake-mui: it costs nothing on a long list, where a `Tooltip` per row would mount a component each.
+- Scope: desktop with a pointer; touch, keyboard focus and disabled rows show no title. `ListItemText`, and the menus and lists that render it.
