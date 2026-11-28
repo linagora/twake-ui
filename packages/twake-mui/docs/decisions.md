@@ -72,3 +72,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
 - Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
+
+## 2026-11-28, [Tech] One matchMedia list per query for the whole app
+
+- Decision: twake-mui exports its own `useMediaQuery`, with the arguments of MUI's and in place of it, whose callers of the same query share one `MediaQueryList`, and `useBreakpoints` reads the closest `BreakpointsProvider` or else these shared lists, without ever throwing.
+- Decided by: agent (session Crash--/twake-ui#50), confirmed by JF-Cozy in this review, from [#185](https://github.com/linagora/twake-ui/issues/185) and [Crash--/twake-mail-frontend#1091](https://github.com/Crash--/twake-mail-frontend/issues/1091)
+- Why: with one list per caller, each list fires its own `change` and React renders the callers in as many passes; in Chromium, 1000 components crossing md took about 97 ms of React time with MUI's hook, about 10 ms with shared lists and 4 to 8 ms under the provider.
+- Scope: `useMediaQuery`, `useBreakpoints`, `BreakpointsProvider`.

@@ -125,6 +125,7 @@ export { default as NestedSelectBottomSheet } from './components/NestedSelect/Ne
 export { default as NestedSelectResponsive } from './components/NestedSelect/NestedSelectResponsive.js'
 export { default as PointerAlert } from './components/PointerAlert/index.js'
 export { default as AlertProvider } from './providers/AlertProvider/index.js'
+export { default as BreakpointsProvider } from './providers/BreakpointsProvider/index.js'
 export { useAlert } from './providers/AlertProvider/useAlert.js'
 export { default as ConfirmDialogProvider } from './providers/ConfirmDialogProvider/index.js'
 export { useConfirmDialog } from './providers/ConfirmDialogProvider/useConfirmDialog.js'
@@ -161,6 +162,8 @@ export { virtuosoComponents as virtualizedTableComponents } from './components/V
 export { default as VirtualizedGridList } from './components/VirtualizedGridList/index.js'
 export { VirtuosoMockContext } from 'react-virtuoso'
 export { useBreakpoints } from './hooks/useBreakpoints.js'
+// Takes over the one of `export * from '@mui/material'`
+export { useMediaQuery } from './hooks/useMediaQuery.js'
 export { useApplyColorScheme } from './hooks/useApplyColorScheme.js'
 export {
   connectSpaceOverlay,
@@ -302,6 +305,7 @@ export type {
   PointerAlertDirection
 } from './components/PointerAlert/index.js'
 export type { AlertProviderProps } from './providers/AlertProvider/index.js'
+export type { BreakpointsProviderProps } from './providers/BreakpointsProvider/index.js'
 export type {
   AlertContextValue,
   ShowAlert,
