@@ -11,6 +11,8 @@ export type PaletteJson = typeof paletteJson
 export type PaletteColor = PaletteJson['Primary']
 export type GreyPalette = PaletteJson['Grey']
 export type CommonColor = PaletteJson['Common']
+export type AvatarPalette = PaletteJson['Avatar']
+export type ColorListPalette = PaletteJson['ColorList']
 
 export interface TextPalette {
   primary: string
@@ -117,10 +119,14 @@ declare module '@mui/material/styles' {
 
   interface Palette {
     border: BorderPalette
+    avatar: AvatarPalette
+    colorList: ColorListPalette
   }
 
   interface PaletteOptions {
     border?: Partial<BorderPalette>
+    avatar?: Partial<AvatarPalette>
+    colorList?: Partial<ColorListPalette>
   }
 }
 

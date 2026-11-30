@@ -8,6 +8,8 @@ import {
   BackgroundPalette,
   GreyPalette,
   BorderPalette,
+  AvatarPalette,
+  ColorListPalette,
   TwakeColorScheme
 } from './types.js'
 
@@ -21,6 +23,9 @@ export const makePalette = (
   grey: GreyPalette
   border: BorderPalette
   Chip: { defaultAvatarColor: string }
+  TableCell?: { border: string }
+  avatar: AvatarPalette
+  colorList: ColorListPalette
 } => {
   const palette = deepmerge(paletteData, overrides)
   const grey: GreyPalette = {
@@ -40,6 +45,8 @@ export const makePalette = (
     A700: palette.Grey.A700,
     A900: palette.Grey.A900
   }
+  const avatar: AvatarPalette = { ...palette.Avatar }
+  const colorList: ColorListPalette = { ...palette.ColorList }
 
   // High contrast: a light scheme for low-vision users, from the "Contrast
   // grey" mode of the Figma library. Plain ramp steps, no alpha on the text.
@@ -106,6 +113,9 @@ export const makePalette = (
         ghostOpacity: 0.48
       },
       divider: palette.Grey[600],
+      // MUI derives the table rules from divider, lightened to near white:
+      // high contrast draws them in the divider colour itself
+      TableCell: { border: palette.Grey[600] },
       action: {
         active: palette.Grey[800],
         hover: alpha(palette.Grey[900], 0.04),
@@ -120,7 +130,9 @@ export const makePalette = (
         activatedOpacity: 0.12,
         ghostOpacity: 0.08,
         hoverGhostOpacity: 0.16
-      }
+      },
+      avatar,
+      colorList
     }
   }
 
@@ -199,7 +211,9 @@ export const makePalette = (
         activatedOpacity: 0.24,
         ghostOpacity: 0.08,
         hoverGhostOpacity: 0.16
-      }
+      },
+      avatar,
+      colorList
     }
   }
 
@@ -277,6 +291,8 @@ export const makePalette = (
       activatedOpacity: 0.12,
       ghostOpacity: 0.08,
       hoverGhostOpacity: 0.16
-    }
+    },
+    avatar,
+    colorList
   }
 }

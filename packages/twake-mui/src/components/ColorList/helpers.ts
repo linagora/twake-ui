@@ -1,3 +1,7 @@
+import type { SxProps, Theme } from '@mui/material/styles'
+
+import type { ColorListPalette } from '../../lib/types.js'
+
 export const COLORS = [
   '#273891',
   '#7E57E3',
@@ -20,3 +24,31 @@ export const COLORS = [
   '#131326',
   '#646580'
 ]
+
+/** The name of the high contrast variant of a ColorList colour, by colour */
+const CONTRAST_COLOR_NAMES: Partial<Record<string, keyof ColorListPalette>> = {
+  '#7E57E3': 'purple',
+  '#9E83E8': 'lavender',
+  '#038199': 'teal',
+  '#51B588': 'green',
+  '#1EBBCC': 'turquoise',
+  '#E0465C': 'red',
+  '#ED20A4': 'magenta',
+  '#ED768D': 'pink',
+  '#EDA91D': 'amber',
+  '#BA8144': 'tan',
+  '#ED916B': 'salmon',
+  '#EDC661': 'yellow'
+}
+
+/** Styles that paint a ColorList colour with its high contrast variant, when it has one */
+export const makeContrastColorSx =
+  (color: string): SxProps<Theme> =>
+  theme => {
+    const name = CONTRAST_COLOR_NAMES[color.toUpperCase()]
+    return name
+      ? theme.applyStyles('contrast', {
+          background: theme.vars.palette.colorList[name]
+        })
+      : {}
+  }

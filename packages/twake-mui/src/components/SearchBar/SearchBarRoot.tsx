@@ -24,6 +24,10 @@ export const SearchBarRoot = styled(Paper, {
     borderWidth: 1,
     paddingRight: '0.5rem',
     borderColor: isFocused ? theme.vars.palette.primary.main : 'transparent',
+    ...(!isFocused &&
+      theme.applyStyles('contrast', {
+        borderColor: theme.vars.palette.border.main
+      })),
     backgroundColor: isFocused
       ? theme.vars.palette.background.paper
       : theme.vars.palette.background.default,
