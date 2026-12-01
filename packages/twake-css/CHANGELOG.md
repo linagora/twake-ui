@@ -1,3 +1,10 @@
+# @linagora/twake-css [1.4.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-css@1.3.0...@linagora/twake-css@1.4.0) (2026-12-01)
+
+
+### Features
+
+* **twake-css:** Add the contrast colours of avatars and ColorList ([14d791f](https://github.com/linagora/twake-ui/commit/14d791fc9fa251973e8ccf95b72f93ef44c30d94)), closes [#261](https://github.com/linagora/twake-ui/issues/261)
+
 # @linagora/twake-css [1.3.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-css@1.2.2...@linagora/twake-css@1.3.0) (2026-11-26)
 
 
