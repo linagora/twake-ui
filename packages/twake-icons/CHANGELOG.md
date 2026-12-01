@@ -1,3 +1,10 @@
+# @linagora/twake-icons [3.4.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-icons@3.3.0...@linagora/twake-icons@3.4.0) (2026-12-01)
+
+
+### Features
+
+* **twake-icons:** Add a manage accounts icon ([40ce60a](https://github.com/linagora/twake-ui/commit/40ce60a6e0f06646c6334eed10aec46f0cf84703))
+
 # @linagora/twake-icons [3.3.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-icons@3.2.3...@linagora/twake-icons@3.3.0) (2026-11-25)
 
 
