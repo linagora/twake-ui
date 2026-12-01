@@ -10,3 +10,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), [#269](https://github.com/linagora/twake-ui/pull/269)
 - Why: most icons sit next to a text, or in a button that already has a name, and read out they only add noise; an icon that carries meaning on its own says so with a label.
 - Scope: `Icon`, SVG and PNG icons (an icon element passed as is is unchanged).
+
+## 2026-12-01, [UI] An icon fits a 16px box
+
+- Decision: the longer side of an icon is 16px and the other one is 16px or less, with the drawing entirely inside the box; only an icon meant to look smaller than the others keeps a 16×16 box with its drawing inset (`cross-small`, `plus-small`).
+- Decided by: Julien Ficheux, while adding `ManageAccounts` ([#293](https://github.com/linagora/twake-ui/pull/293)).
+- Why: icons of the same size line up and look the same weight next to each other.
+- Scope: desktop and mobile, every icon of `assets/ui`.
