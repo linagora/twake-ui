@@ -1,3 +1,10 @@
+## @linagora/twake-mui [23.0.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.0.0...@linagora/twake-mui@23.0.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **twake-mui:** Leave the stories out of the published files ([f6979ea](https://github.com/linagora/twake-ui/commit/f6979eacfa6434b65116a33b82d00c0977767ce8))
+
 # @linagora/twake-mui [23.0.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@22.1.0...@linagora/twake-mui@23.0.0) (2026-12-01)
 
 
