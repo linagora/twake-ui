@@ -31,7 +31,12 @@ export const NavItemRoot = styled(ListItem, {
       backgroundColor: theme.vars.palette.action.selected,
       '&:hover': {
         backgroundColor: theme.vars.palette.action.focus
-      }
+      },
+      // High contrast outlines the active item. An inset shadow, not a
+      // border, so the item does not shift.
+      ...theme.applyStyles('contrast', {
+        boxShadow: `inset 0 0 0 1px ${theme.vars.palette.border.main}`
+      })
     },
     ...(!disableMobileView && {
       [theme.breakpoints.down('lg')]: {
@@ -44,7 +49,8 @@ export const NavItemRoot = styled(ListItem, {
           backgroundColor: 'transparent',
           '&:hover': {
             backgroundColor: 'transparent'
-          }
+          },
+          ...theme.applyStyles('contrast', { boxShadow: 'none' })
         }
       }
     }),

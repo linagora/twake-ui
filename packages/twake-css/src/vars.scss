@@ -90,6 +90,34 @@
   --twake-palette-action-focusOpacity: 0.12;
   --twake-palette-action-activatedOpacity: 0.12;
 
+  // The solid colour of each avatar, the same in every scheme.
+  --twake-palette-avatar-sunrise: #{p('Avatar', 'sunrise')};
+  --twake-palette-avatar-downy: #{p('Avatar', 'downy')};
+  --twake-palette-avatar-sugarCoral: #{p('Avatar', 'sugarCoral')};
+  --twake-palette-avatar-pinkBonnet: #{p('Avatar', 'pinkBonnet')};
+  --twake-palette-avatar-blueMana: #{p('Avatar', 'blueMana')};
+  --twake-palette-avatar-nightBlue: #{p('Avatar', 'nightBlue')};
+  --twake-palette-avatar-snowPea: #{p('Avatar', 'snowPea')};
+  --twake-palette-avatar-pluviophile: #{p('Avatar', 'pluviophile')};
+  --twake-palette-avatar-cornflower: #{p('Avatar', 'cornflower')};
+  --twake-palette-avatar-paleGreen: #{p('Avatar', 'paleGreen')};
+  --twake-palette-avatar-moonBlue: #{p('Avatar', 'moonBlue')};
+
+  // The high contrast colour of each ColorList colour it changes, named after
+  // its hue; the same in every scheme.
+  --twake-palette-colorList-purple: #{p('ColorList', 'purple')};
+  --twake-palette-colorList-lavender: #{p('ColorList', 'lavender')};
+  --twake-palette-colorList-teal: #{p('ColorList', 'teal')};
+  --twake-palette-colorList-green: #{p('ColorList', 'green')};
+  --twake-palette-colorList-turquoise: #{p('ColorList', 'turquoise')};
+  --twake-palette-colorList-red: #{p('ColorList', 'red')};
+  --twake-palette-colorList-magenta: #{p('ColorList', 'magenta')};
+  --twake-palette-colorList-pink: #{p('ColorList', 'pink')};
+  --twake-palette-colorList-amber: #{p('ColorList', 'amber')};
+  --twake-palette-colorList-tan: #{p('ColorList', 'tan')};
+  --twake-palette-colorList-salmon: #{p('ColorList', 'salmon')};
+  --twake-palette-colorList-yellow: #{p('ColorList', 'yellow')};
+
   $shadow-color: p('Grey', 900);
 
   --twake-shadows-0: none;

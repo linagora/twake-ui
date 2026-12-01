@@ -814,6 +814,23 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
           },
           variants: [
             {
+              props: ({ ownerState }) =>
+                ownerState.color === 'default' &&
+                ownerState.iconColor === 'default',
+              style: theme.applyStyles('contrast', {
+                [`& .${chipClasses.icon}`]: {
+                  color: theme.vars.palette.primary.main
+                }
+              })
+            },
+            {
+              props: { color: 'default' },
+              style: theme.applyStyles('contrast', {
+                [`& .${chipClasses.deleteIcon}, & .${chipClasses.deleteIcon}:hover`]:
+                  { color: theme.vars.palette.primary.main }
+              })
+            },
+            {
               props: { variant: 'ghost', color: 'default' },
               style: {
                 color: theme.vars.palette.text.primary,
@@ -1161,6 +1178,28 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
           {
             backgroundColor: theme.vars.palette.background.default
           },
+        // High contrast outlines the thumb and the track. The thumb, its
+        // icon and its outline take the switch colour: border.main when
+        // unchecked, the colour of the switch when checked.
+        ...theme.applyStyles('contrast', {
+          [`&:not(.${switchClasses.checked}):not(.${switchClasses.disabled})`]:
+            { color: theme.vars.palette.border.main },
+          [`&:not(.${switchClasses.disabled}) .switchThumb, &:not(.${switchClasses.disabled}) .${switchClasses.thumb}`]:
+            { boxSizing: 'border-box', border: '1px solid currentColor' },
+          // Transparent on a checked track: its fill shows through
+          [`&:not(.${switchClasses.disabled}) + .${switchClasses.track}`]: {
+            boxSizing: 'border-box',
+            border: '1px solid transparent'
+          },
+          [`&:not(.${switchClasses.checked}):not(.${switchClasses.disabled}) + .${switchClasses.track}`]:
+            {
+              borderColor: theme.vars.palette.border.main,
+              backgroundColor: theme.alpha(
+                theme.vars.palette.text.primary,
+                theme.vars.palette.action.focusOpacity
+              )
+            }
+        }),
         variants: [
           {
             // cozy-ui draws the secondary colour as success

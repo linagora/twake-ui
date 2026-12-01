@@ -24,3 +24,37 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: JF-Cozy (front-end developer), 2026-11-26, [linagora/twake-drive#4660](https://github.com/linagora/twake-drive/issues/4660)
 - Why: the `components` prop replaces the whole default set, and the default row sets its own `selected` and `className` and takes no `ref`, so a drag and drop row cannot build on it.
 - Scope: `VirtualizedTable`.
+
+## 2026-11-30, [UI] Components adapt to the contrast scheme, light and dark unchanged
+
+- Decision: under the contrast scheme only (`theme.applyStyles('contrast', …)`): the active sidebar item gets a 1px `border.main` outline (none in the mobile bottom navigation); the search field shows a `border.main` border at rest; the switch outlines its thumb and track, in `border.main` when unchecked and in its colour when checked, its unchecked track filled with `text.primary` at `action.focusOpacity`; a default chip draws its delete icon, and its icon unless the icon sets its own colour, in `primary.main`; a named avatar takes its solid `avatar` role instead of its gradient; a ColorList colour, and the group avatar of that colour, shows its `colorList` variant when it has one.
+- Decided by: swanndesign25 (design), Figma page "Themes hight contrast" of [Library Twake](https://www.figma.com/design/6Sf5ux54xWxOjwN3j7gL78/Library-Twake?node-id=19203-46588) and, for the chips, [review comment](https://github.com/linagora/twake-ui/pull/259#issuecomment-7038043861); list of components in [linagora/twake-ui#261](https://github.com/linagora/twake-ui/issues/261)
+- Why: in contrast, these components marked their state or their edges with tints too pale to read.
+- Scope: NavItem, SearchBar, Switch, Chip, Avatar, ColorList, MemberGroupAvatar; twake-css (`avatar` and `colorList` roles).
+
+## 2026-11-30, [Architecture] ColorList hands out the light colour in every scheme
+
+- Decision: ColorList keeps the colour list of its code (20 colours, custom colour button, no "clear" button) and returns the light hexadecimal value whatever the scheme; the contrast scheme only changes the colour it shows.
+- Decided by: Camille Moussu (front-end developer), 2026-11-30, while working on [linagora/twake-ui#261](https://github.com/linagora/twake-ui/issues/261): the code is the reference for the light colours, the existing ColorList is reused.
+- Why: apps store the chosen value (the colour of a Drive folder), so one colour must keep one value across schemes.
+- Scope: ColorList.
+
+## 2026-11-30, [UI] Table rules take the divider colour in the contrast scheme
+
+- Decision: the contrast scheme sets `palette.TableCell.border` to its divider colour (Grey 600) instead of the value MUI derives from `divider`.
+- Decided by: agent (session of [linagora/twake-ui#261](https://github.com/linagora/twake-ui/issues/261)), after Camille Moussu (front-end developer) found the rules of VirtualizedTable unreadable on 2026-11-30; to be confirmed by swanndesign25 (design).
+- Why: MUI lightens `divider` by 88 %, which gives `#F1F1F2` in contrast, paler than in light.
+- Scope: every MUI `TableCell`, VirtualizedTable included.
+
+## 2026-11-30, [UI] Pending: contrast variants of two ColorList colours
+
+- Options: give `#91CEF6` (1.7:1 on white) and `#2D83FF` (3.62:1, the Drive folder colour) a darker variant in the contrast scheme, or keep them as they are. The Figma library has no variant for them, as its light list differs from the code there.
+- To decide: swanndesign25 (design).
+- Scope: ColorList, MemberGroupAvatar (its default colour is `#2D83FF`).
+
+## 2026-11-30, [Tech] twake-mui requires @linagora/twake-css 1.4.0 or later
+
+- Decision: the `@linagora/twake-css` peer dependency of twake-mui is `>=1.4.0`, the first version that ships the `Avatar` and `ColorList` ramps; the change is released as a major version.
+- Decided by: JF-Cozy (front-end developer), [review comment](https://github.com/linagora/twake-ui/pull/290#discussion_r4737735632)
+- Why: with an older twake-css the `avatar` and `colorList` roles are empty, MUI emits no variable for them, and every named Avatar and ColorList throws at render, in every scheme.
+- Scope: the peer dependencies of the package; apps upgrade twake-css together with twake-mui.

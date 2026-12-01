@@ -12,7 +12,7 @@ import { Icon, Check, Palette } from '@linagora/twake-icons'
 
 import { useBreakpoints } from '../../hooks/useBreakpoints.js'
 import Avatar from '../Avatar/index.js'
-import { COLORS } from './helpers.js'
+import { COLORS, makeContrastColorSx } from './helpers.js'
 
 const sizes = {
   small: { avatar: 21, icon: 10, cols: 7, gap: 5 },
@@ -42,6 +42,7 @@ export interface ColorListProps extends Omit<
     'aria-pressed'?: boolean
     'data-testid'?: string
   }
+  /** Called with the light hexadecimal value of the colour, in every scheme */
   onClick?: (color: string) => void
 }
 
@@ -70,7 +71,7 @@ const ColorList: React.FC<ColorListProps> = ({
             aria-pressed={selectedColor?.toUpperCase() === color}
             onClick={() => onClick?.(color)}
           >
-            <Avatar color={color} size={avatar}>
+            <Avatar color={color} size={avatar} sx={makeContrastColorSx(color)}>
               {selectedColor?.toUpperCase() === color ? (
                 <Icon icon={Check} size={icon} />
               ) : (
