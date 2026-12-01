@@ -1,3 +1,18 @@
+# @linagora/twake-mui [23.0.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@22.1.0...@linagora/twake-mui@23.0.0) (2026-12-01)
+
+
+### Features
+
+* **twake-mui:** Adapt components to the contrast scheme ([883b687](https://github.com/linagora/twake-ui/commit/883b6874507fde17de38b6c78def39d15c8b9f90)), closes [#261](https://github.com/linagora/twake-ui/issues/261)
+
+
+### BREAKING CHANGES
+
+* **twake-mui:** @linagora/twake-css >= 1.4.0 is now required. Upgrade it
+together with @linagora/twake-mui.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 # @linagora/twake-mui [22.1.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@22.0.0...@linagora/twake-mui@22.1.0) (2026-11-26)
 
 
