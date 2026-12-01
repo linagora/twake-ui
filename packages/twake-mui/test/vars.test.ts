@@ -50,6 +50,14 @@ describe('twake-css/dist/vars.css', () => {
     }
   }
 
+  it('emits no ramp variable that it does not declare', () => {
+    const declared = new Set(vars.flatMap(([, decls]) => Object.keys(decls)))
+    const undeclared = Object.keys(emitted.light).filter(
+      name => name.startsWith('--twake-ramp-') && !declared.has(name)
+    )
+    expect(undeclared).toEqual([])
+  })
+
   it('declares every variable with the value TwakeMuiThemeProvider emits', () => {
     let checked = 0
     for (const [selector, decls] of vars) {
