@@ -72,3 +72,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
 - Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
+
+## 2026-12-01, [Tech] twake-mui requires @linagora/twake-icons 3.2.1 or later
+
+- Decision: the `@linagora/twake-icons` peer dependency of twake-mui is `>=3.2.1`, the first version where `AddToCloud` takes the colour of its button; the change is released as a major version.
+- Decided by: JF-Cozy (front-end developer), [review comment](https://github.com/linagora/twake-ui/pull/282#discussion_r4736342535)
+- Why: `SaveToDriveButton` renders `AddToCloud`, which does not exist before 3.1.0 and keeps a fixed colour until 3.2.1.
+- Scope: the peer dependencies of the package; apps upgrade twake-icons together with twake-mui.
