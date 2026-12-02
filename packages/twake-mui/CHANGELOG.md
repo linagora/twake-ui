@@ -1,3 +1,10 @@
+## @linagora/twake-mui [23.1.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.1.0...@linagora/twake-mui@23.1.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **twake-mui:** Place Menu and Popover again when their content grows ([b2b55b0](https://github.com/linagora/twake-ui/commit/b2b55b0fbbb786d5f7dd641984c207d0970d00a2))
+
 # @linagora/twake-mui [23.1.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.0.1...@linagora/twake-mui@23.1.0) (2026-12-02)
 
 
