@@ -79,3 +79,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent (session Crash--/twake-ui#50), confirmed by JF-Cozy in this review, from [#185](https://github.com/linagora/twake-ui/issues/185) and [Crash--/twake-mail-frontend#1091](https://github.com/Crash--/twake-mail-frontend/issues/1091)
 - Why: with one list per caller, each list fires its own `change` and React renders the callers in as many passes; in Chromium, 1000 components crossing md took about 97 ms of React time with MUI's hook, about 10 ms with shared lists and 4 to 8 ms under the provider.
 - Scope: `useMediaQuery`, `useBreakpoints`, `BreakpointsProvider`.
+
+## 2026-11-28, [Architecture] A frame takes the breakpoints of its parent through cozy-ui's messages, source checked
+
+- Decision: `BreakpointsProvider` `parentBasedIframe` takes the width of the parent window through cozy-ui's messages (`UI-breakpoints-needParentBreakpoints`, `UI-breakpoints-value:<width>`), asked at `'*'` and accepted from `window.parent` only, and every provider answers the frames of its own document at their origin.
+- Decided by: agent (session Crash--/twake-ui#51), confirmed by JF-Cozy in this review, from [#185](https://github.com/linagora/twake-ui/issues/185), whose consumers still use `parentBasedIframe` ([twake-drive `IntentHandler.jsx`](https://github.com/linagora/twake-drive/blob/663fc89697134b8e09c5e6982fd6c1339280e6af/src/modules/services/components/IntentHandler.jsx#L131), [cozy-contacts `AppProviders.jsx`](https://github.com/cozy/cozy-contacts/blob/b4926c18d0efa16013ec465b698c3cb00f161756/src/components/AppProviders.jsx#L45))
+- Why: an intent shown in a dialog narrower than the window switched to its mobile layout on a desktop; the frames that need it are intents, whose parent is the app that called them, so `@linagora/twake-embed` (Twake Space only) does not reach them, and cozy-ui's messages keep frames and parents still on cozy-ui working.
+- Scope: `BreakpointsProvider`.
