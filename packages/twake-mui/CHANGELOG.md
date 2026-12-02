@@ -1,3 +1,10 @@
+# @linagora/twake-mui [23.1.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.0.1...@linagora/twake-mui@23.1.0) (2026-12-02)
+
+
+### Features
+
+* **twake-mui:** Show a cut ListItemText in full on hover ([cc48849](https://github.com/linagora/twake-ui/commit/cc488493e42903dfa8ff1a8877cd7b660a9f0d87))
+
 ## @linagora/twake-mui [23.0.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.0.0...@linagora/twake-mui@23.0.1) (2026-12-01)
 
 
