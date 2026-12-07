@@ -1,3 +1,14 @@
+# @linagora/twake-mui [23.2.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.1.1...@linagora/twake-mui@23.2.0) (2026-12-07)
+
+
+### Features
+
+* **twake-mui:** Add a ColorPicker assembling ColorList and ColorPickerCustom ([e7f55fc](https://github.com/linagora/twake-ui/commit/e7f55fcee0c1503d12e0ea7f44ba356a31a95cea))
+* **twake-mui:** Add extra colors to ColorList ([3b9e7bf](https://github.com/linagora/twake-ui/commit/3b9e7bfb1c116f35444c5434b5bcc72ebc0ae299))
+* **twake-mui:** Add the ColorPickerCustom component ([8581a84](https://github.com/linagora/twake-ui/commit/8581a84c07d54a6d55e5071ce219ad59a0348105))
+* **twake-mui:** Read the colors of ColorList as hexadecimal codes ([37e6ce1](https://github.com/linagora/twake-ui/commit/37e6ce179a9d97fa9dc011efa26bbd757b8b76ed)), closes [#RRGGBB](https://github.com/linagora/twake-ui/issues/RRGGBB)
+* **twake-mui:** Widen the touch area of ColorList ([c1e01f3](https://github.com/linagora/twake-ui/commit/c1e01f3f9b96134d9629c72dd46347a0cc673924))
+
 ## @linagora/twake-mui [23.1.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.1.0...@linagora/twake-mui@23.1.1) (2026-12-02)
 
 
