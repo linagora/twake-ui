@@ -129,6 +129,7 @@ const makeMouseFromMdQuery = (theme: Theme): string =>
 // The sizes follow the default delete icon of the twake Chip, an IconButton:
 // - chip: the height of the chip
 // - button: the side of its delete icon
+// - border: the border of the chip
 // - labelPadding: the end padding of the label, before the icon
 // - start, end: MUI's margins of the icon, written here as logical
 //   properties, as MUI's physical ones put the icon outside the chip in RTL
@@ -136,14 +137,50 @@ const TOUCH_TARGET_SIZE = 44
 const TOUCH_QUERY = '@media (pointer: coarse)'
 
 const chipDeleteGeometry = {
-  medium: { chip: 32, button: 32, labelPadding: 12, start: -6, end: 5 },
-  small: { chip: 24, button: 26, labelPadding: 8, start: -4, end: 4 }
+  medium: {
+    filled: {
+      chip: 32,
+      button: 32,
+      border: 0,
+      labelPadding: 12,
+      start: -6,
+      end: 5
+    },
+    outlined: {
+      chip: 32,
+      button: 32,
+      border: 1,
+      labelPadding: 11,
+      start: -6,
+      end: 5
+    }
+  },
+  small: {
+    filled: {
+      chip: 24,
+      button: 26,
+      border: 0,
+      labelPadding: 8,
+      start: -4,
+      end: 4
+    },
+    outlined: {
+      chip: 24,
+      button: 26,
+      border: 1,
+      labelPadding: 7,
+      start: -4,
+      end: 3
+    }
+  }
 } as const
 
 const makeChipDeleteIconStyles = (
-  size: keyof typeof chipDeleteGeometry
+  size: keyof typeof chipDeleteGeometry,
+  variant: 'filled' | 'outlined'
 ): CSSObject => {
-  const { chip, button, labelPadding, start, end } = chipDeleteGeometry[size]
+  const { chip, button, border, labelPadding, start, end } =
+    chipDeleteGeometry[size][variant]
   const overflow = (TOUCH_TARGET_SIZE - button) / 2
   return {
     [`& .${chipClasses.deleteIcon}`]: {
@@ -167,7 +204,7 @@ const makeChipDeleteIconStyles = (
       // Two classes besides the chip's own, so that the tag margin of an
       // Autocomplete, as specific as one, cannot win by its insertion order
       [`&.${chipClasses.root}.${chipClasses.deletable}`]: {
-        marginInlineEnd: overflow - end,
+        marginInlineEnd: overflow - end - border,
         marginBlock: (TOUCH_TARGET_SIZE - chip) / 2
       }
     }
@@ -865,11 +902,19 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
           [`& .${chipClasses.icon}, & .${chipClasses.deleteIcon}`]: {
             flexShrink: 0
           },
-          ...makeChipDeleteIconStyles('medium'),
+          ...makeChipDeleteIconStyles('medium', 'filled'),
           variants: [
             {
               props: { size: 'small' },
-              style: makeChipDeleteIconStyles('small')
+              style: makeChipDeleteIconStyles('small', 'filled')
+            },
+            {
+              props: { variant: 'outlined' },
+              style: makeChipDeleteIconStyles('medium', 'outlined')
+            },
+            {
+              props: { size: 'small', variant: 'outlined' },
+              style: makeChipDeleteIconStyles('small', 'outlined')
             },
             {
               props: ({ ownerState }) =>
