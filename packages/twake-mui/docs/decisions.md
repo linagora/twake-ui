@@ -72,3 +72,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
 - Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
+
+## 2026-12-08, [UX] The delete icon of a chip takes a 44 px target on a touch screen
+
+- Decision: under `(pointer: coarse)`, the delete icon of a chip keeps its size on screen but takes a transparent 44 × 44 px target centred on it (an `::after`), and a deletable chip takes the margins that keep that target off the chips beside, above and below it: 1 px at its end and 6 px above and below for a medium chip, 5 px and 10 px for a small one. The margins assume the default delete icon of the twake `Chip`; an `svg` delete icon (MUI's own) gets no target, as an `svg` draws no pseudo-element.
+- Decided by: chibenwa, 2026-12-08, from the label tags of Twake Mail ([Crash--/twake-mail-frontend#1286](https://github.com/Crash--/twake-mail-frontend/issues/1286), [comment](https://github.com/Crash--/twake-mail-frontend/pull/1289#issuecomment-7513598264)), which built it in its own `ColorTag` for want of it here.
+- Why: a 16 px cross is too small for a finger (WCAG 2.5.5), and a target spilling over the next chip would delete one chip when the next is tapped.
+- Scope: `Chip` and MUI `Chip` with `onDelete`, on touch screens only; a mouse keeps the current layout.

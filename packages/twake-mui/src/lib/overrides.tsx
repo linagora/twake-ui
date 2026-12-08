@@ -121,6 +121,33 @@ const makeAvatarSizes = (theme: Theme): CSSObject =>
 const makeMouseFromMdQuery = (theme: Theme): string =>
   `${theme.breakpoints.up('md')} and (not (pointer: coarse))`
 
+// A finger needs 44 × 44 px (WCAG 2.5.5). On a touch screen, the delete icon
+// of a chip keeps its size on screen but takes a transparent target of that
+// size, centred on it, and a deletable chip takes the margins that keep that
+// target off the chips beside, above and below it. The margins follow the
+// default delete icon of the twake Chip: an IconButton of 32 px on a medium
+// chip (32 px high, 5 px from its end), of 26 px on a small one (24 px high,
+// 4 px from its end)
+const TOUCH_TARGET_SIZE = 44
+const TOUCH_QUERY = '@media (pointer: coarse)'
+
+const chipDeleteGeometry = {
+  medium: { chip: 32, button: 32, endGap: 5 },
+  small: { chip: 24, button: 26, endGap: 4 }
+} as const
+
+const makeChipTouchMargins = (
+  size: keyof typeof chipDeleteGeometry
+): CSSObject => {
+  const { chip, button, endGap } = chipDeleteGeometry[size]
+  return {
+    [`&.${chipClasses.deletable}`]: {
+      marginInlineEnd: (TOUCH_TARGET_SIZE - button) / 2 - endGap,
+      marginBlock: (TOUCH_TARGET_SIZE - chip) / 2
+    }
+  }
+}
+
 // cozy-ui tints every colour but primary at 8%, primary at 25%
 const buttonGhostColors = [
   'secondary',
@@ -812,7 +839,26 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
           [`& .${chipClasses.icon}, & .${chipClasses.deleteIcon}`]: {
             flexShrink: 0
           },
+          [TOUCH_QUERY]: {
+            ...makeChipTouchMargins('medium'),
+            [`& .${chipClasses.deleteIcon}`]: {
+              position: 'relative',
+              '&::after': {
+                content: '""',
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                width: TOUCH_TARGET_SIZE,
+                height: TOUCH_TARGET_SIZE,
+                transform: 'translate(-50%, -50%)'
+              }
+            }
+          },
           variants: [
+            {
+              props: { size: 'small' },
+              style: { [TOUCH_QUERY]: makeChipTouchMargins('small') }
+            },
             {
               props: ({ ownerState }) =>
                 ownerState.color === 'default' &&
