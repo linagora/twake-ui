@@ -141,7 +141,9 @@ const makeChipTouchMargins = (
 ): CSSObject => {
   const { chip, button, endGap } = chipDeleteGeometry[size]
   return {
-    [`&.${chipClasses.deletable}`]: {
+    // Two classes besides the chip's own, so that the tag margin of an
+    // Autocomplete, as specific as one, cannot win by its insertion order
+    [`&.${chipClasses.root}.${chipClasses.deletable}`]: {
       marginInlineEnd: (TOUCH_TARGET_SIZE - button) / 2 - endGap,
       marginBlock: (TOUCH_TARGET_SIZE - chip) / 2
     }

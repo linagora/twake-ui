@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@mui/material'
+import { Autocomplete, TextField, ThemeProvider } from '@mui/material'
 import { cleanup, render, screen } from '@testing-library/react'
 import React from 'react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
@@ -104,5 +104,33 @@ describe.each([
         hit(button.left + button.width / 2, below.top + 0.5)
       )
     ).toBe(true)
+  })
+})
+
+// The tag rule of Autocomplete is as specific as a chip rule, and its styles
+// may be inserted after the chip's
+describe('a deletable chip in an Autocomplete on a touch screen', () => {
+  it('keeps the margins of its touch target', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <Autocomplete
+          multiple
+          options={['One', 'Two']}
+          value={['One', 'Two']}
+          renderValue={(values, getItemProps) =>
+            values.map((value, index) => {
+              const { key, ...itemProps } = getItemProps({ index })
+              return <Chip key={key} label={value} {...itemProps} />
+            })
+          }
+          renderInput={params => <TextField {...params} label="Members" />}
+        />
+      </ThemeProvider>
+    )
+
+    const style = getComputedStyle(chipOf('One'))
+    expect(style.marginBlockStart).toBe('6px')
+    expect(style.marginBlockEnd).toBe('6px')
+    expect(style.marginInlineEnd).toBe('1px')
   })
 })
