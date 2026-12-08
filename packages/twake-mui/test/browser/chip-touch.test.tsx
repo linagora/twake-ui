@@ -1,4 +1,9 @@
-import { Autocomplete, TextField, ThemeProvider } from '@mui/material'
+import {
+  Autocomplete,
+  IconButton,
+  TextField,
+  ThemeProvider
+} from '@mui/material'
 import { cleanup, render, screen } from '@testing-library/react'
 import React from 'react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
@@ -16,10 +21,14 @@ import { setTouch } from './helpers'
 const noop = (): void => undefined
 
 // Chips with no gap between them: One and Two on a line, Below under One
-const renderChips = (size: 'small' | 'medium'): void => {
+const renderChips = (
+  size: 'small' | 'medium',
+  dir: 'ltr' | 'rtl' = 'ltr'
+): void => {
   render(
     <ThemeProvider theme={theme}>
       <div
+        dir={dir}
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -89,21 +98,66 @@ describe.each([
     }
   })
 
-  it('keeps that target off the chip after it and the chip below it', () => {
-    renderChips(size)
+  it.each(['ltr', 'rtl'] as const)(
+    'keeps that target off the chip after it and the chip below it (%s)',
+    dir => {
+      renderChips(size, dir)
 
-    const next = chipOf('Two').getBoundingClientRect()
-    const below = chipOf('Below, a longer one').getBoundingClientRect()
+      const next = chipOf('Two').getBoundingClientRect()
+      const below = chipOf('Below, a longer one').getBoundingClientRect()
+      // The first pixel of the next chip, on the side of One
+      const nextStart = dir === 'ltr' ? next.left + 0.5 : next.right - 0.5
 
-    expect(
-      chipOf('Two').contains(hit(next.left + 0.5, next.top + next.height / 2))
-    ).toBe(true)
-    const button = deleteButtonOf('One').getBoundingClientRect()
-    expect(
-      chipOf('Below, a longer one').contains(
-        hit(button.left + button.width / 2, below.top + 0.5)
-      )
-    ).toBe(true)
+      expect(
+        chipOf('Two').contains(hit(nextStart, next.top + next.height / 2))
+      ).toBe(true)
+      const button = deleteButtonOf('One').getBoundingClientRect()
+      expect(
+        chipOf('Below, a longer one').contains(
+          hit(button.left + button.width / 2, below.top + 0.5)
+        )
+      ).toBe(true)
+      // The target itself is whole: 21 px away from the icon on the side of Two
+      const toNext = dir === 'ltr' ? 21 : -21
+      expect(
+        deleteButtonOf('One').contains(
+          hit(
+            button.left + button.width / 2 + toNext,
+            button.top + button.height / 2
+          )
+        )
+      ).toBe(true)
+    }
+  )
+
+  it('keeps that target off an end icon button', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <div style={{ padding: 24 }}>
+          <Chip
+            label="Action"
+            size={size}
+            onDelete={noop}
+            endIcon={
+              <IconButton
+                aria-label="Open"
+                size={size === 'small' ? 'xsmall' : 'small'}
+              >
+                →
+              </IconButton>
+            }
+          />
+        </div>
+      </ThemeProvider>
+    )
+
+    const end = screen.getByRole('button', { name: 'Open' })
+    const rect = end.getBoundingClientRect()
+    // The two targets meet edge to edge: 1 px in, as the browser rounds the
+    // half pixel at their border to the one on top
+    expect(end.contains(hit(rect.right - 1, rect.top + rect.height / 2))).toBe(
+      true
+    )
   })
 })
 

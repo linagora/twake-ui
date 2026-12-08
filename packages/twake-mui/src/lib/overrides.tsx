@@ -123,29 +123,53 @@ const makeMouseFromMdQuery = (theme: Theme): string =>
 
 // A finger needs 44 × 44 px (WCAG 2.5.5). On a touch screen, the delete icon
 // of a chip keeps its size on screen but takes a transparent target of that
-// size, centred on it, and a deletable chip takes the margins that keep that
-// target off the chips beside, above and below it. The margins follow the
-// default delete icon of the twake Chip: an IconButton of 32 px on a medium
-// chip (32 px high, 5 px from its end), of 26 px on a small one (24 px high,
-// 4 px from its end)
+// size, centred on it. The icon moves away from the label when the target
+// would cover its content (an `endIcon` button), and a deletable chip takes
+// the margins that keep the target off the chips beside, above and below it.
+// The sizes follow the default delete icon of the twake Chip, an IconButton:
+// - chip: the height of the chip
+// - button: the side of its delete icon
+// - labelPadding: the end padding of the label, before the icon
+// - start, end: MUI's margins of the icon, written here as logical
+//   properties, as MUI's physical ones put the icon outside the chip in RTL
 const TOUCH_TARGET_SIZE = 44
 const TOUCH_QUERY = '@media (pointer: coarse)'
 
 const chipDeleteGeometry = {
-  medium: { chip: 32, button: 32, endGap: 5 },
-  small: { chip: 24, button: 26, endGap: 4 }
+  medium: { chip: 32, button: 32, labelPadding: 12, start: -6, end: 5 },
+  small: { chip: 24, button: 26, labelPadding: 8, start: -4, end: 4 }
 } as const
 
-const makeChipTouchMargins = (
+const makeChipDeleteIconStyles = (
   size: keyof typeof chipDeleteGeometry
 ): CSSObject => {
-  const { chip, button, endGap } = chipDeleteGeometry[size]
+  const { chip, button, labelPadding, start, end } = chipDeleteGeometry[size]
+  const overflow = (TOUCH_TARGET_SIZE - button) / 2
   return {
-    // Two classes besides the chip's own, so that the tag margin of an
-    // Autocomplete, as specific as one, cannot win by its insertion order
-    [`&.${chipClasses.root}.${chipClasses.deletable}`]: {
-      marginInlineEnd: (TOUCH_TARGET_SIZE - button) / 2 - endGap,
-      marginBlock: (TOUCH_TARGET_SIZE - chip) / 2
+    [`& .${chipClasses.deleteIcon}`]: {
+      marginInlineStart: start,
+      marginInlineEnd: end
+    },
+    [TOUCH_QUERY]: {
+      [`& .${chipClasses.deleteIcon}`]: {
+        position: 'relative',
+        marginInlineStart: Math.max(start, overflow - labelPadding),
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          width: TOUCH_TARGET_SIZE,
+          height: TOUCH_TARGET_SIZE,
+          transform: 'translate(-50%, -50%)'
+        }
+      },
+      // Two classes besides the chip's own, so that the tag margin of an
+      // Autocomplete, as specific as one, cannot win by its insertion order
+      [`&.${chipClasses.root}.${chipClasses.deletable}`]: {
+        marginInlineEnd: overflow - end,
+        marginBlock: (TOUCH_TARGET_SIZE - chip) / 2
+      }
     }
   }
 }
@@ -841,25 +865,11 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
           [`& .${chipClasses.icon}, & .${chipClasses.deleteIcon}`]: {
             flexShrink: 0
           },
-          [TOUCH_QUERY]: {
-            ...makeChipTouchMargins('medium'),
-            [`& .${chipClasses.deleteIcon}`]: {
-              position: 'relative',
-              '&::after': {
-                content: '""',
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                width: TOUCH_TARGET_SIZE,
-                height: TOUCH_TARGET_SIZE,
-                transform: 'translate(-50%, -50%)'
-              }
-            }
-          },
+          ...makeChipDeleteIconStyles('medium'),
           variants: [
             {
               props: { size: 'small' },
-              style: { [TOUCH_QUERY]: makeChipTouchMargins('small') }
+              style: makeChipDeleteIconStyles('small')
             },
             {
               props: ({ ownerState }) =>
