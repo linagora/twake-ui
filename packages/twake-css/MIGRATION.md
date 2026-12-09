@@ -15,6 +15,10 @@ the palette structure, so every value has one and none can go missing.
 | `--dividerColor`                                                                           | `--twake-palette-divider`                                                                                     |
 | `--actionColorActive` / `Hover` / `Selected` / `Disabled` / `DisabledBackground` / `Focus` | `--twake-palette-action-{active,hover,selected,disabled,disabledBackground,focus}`, same formulas, both modes |
 | `--actionColorGhost` / `--actionColorHoverGhost`                                           | removed, no consumer                                                                                          |
+| `--shadow0` … `--shadow25`                                                                 | `--twake-shadows-{0..25}`, the same ramp as `theme.shadows`                                                   |
+
+The shadows only differ in dark mode: their 0.5px hairline is a light line
+(white 8%) instead of cozy-ui's black 12%, which vanished on dark surfaces.
 
 ## Removed classes
 
@@ -30,7 +34,12 @@ twake-mui's own (`.u-title-h1` 24px vs `Typography h1` 45px).
 | `.u-title-h1` `.u-title-h2` `.u-title-h3` `.u-title-h4` `.u-text` `.u-caption` `.u-subtitle`                                                                                   | `<Typography>`                 |
 
 Added: `.u-secondaryColor`, `.u-secondaryColorLight`, `.u-secondaryContrastTextColor`
-and their `.u-bg-*`, and `.u-elevation-0` to `-25` following the shadow ramp.
+and their `.u-bg-*`, and `.u-elevation-2` to `-25` following the shadow ramp.
+
+`.u-elevation-1` changes: cozy-ui's was a fixed `0 4px 12px rgba(0, 0, 0, .08)`
+shadow with a `1px solid rgba(0, 0, 0, .08)` border, off the ramp; it now
+renders `--twake-shadows-1`, with no border, and `!important` like the other
+levels: a more specific `box-shadow` rule no longer overrides it.
 
 ## `--zIndex-*` are deprecated
 
