@@ -165,7 +165,7 @@ export const Draggable: Story = {
 const FramedDialog: React.FC<DialogProps> = props => (
   <Dialog aria-label="Framed app" {...props}>
     <DialogDragHandle>
-      <Stack direction="row" justifyContent="flex-end" sx={{ p: 0.5 }}>
+      <Stack direction="row" sx={{ justifyContent: 'flex-end', p: 0.5 }}>
         <IconButton
           aria-label="Close"
           size="small"
