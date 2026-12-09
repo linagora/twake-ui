@@ -22,6 +22,7 @@ import {
 
 import ListItemButton from '../ListItemButton/index.js'
 import ListItemText from '../ListItemText/index.js'
+import DialogDragHandle from './DialogDragHandle.js'
 import Dialog, { DialogProps, DialogSize } from './index.js'
 
 const sizes: DialogSize[] = ['small', 'medium', 'large', 'full']
@@ -34,6 +35,7 @@ const meta: Meta<typeof Dialog> = {
   argTypes: {
     size: { control: 'select', options: sizes },
     fullScreen: { control: 'boolean' },
+    draggable: { control: 'boolean' },
     scroll: { control: 'select', options: ['paper', 'body'] }
   }
 }
@@ -148,6 +150,75 @@ export const Screenshot: Story = {
           </Dialog>
         </section>
       ))}
+    </Stack>
+  )
+}
+
+// Moved by its title, on desktop: a full screen dialog does not move
+export const Draggable: Story = {
+  args: { size: 'medium', draggable: true },
+  render: args => <OpenableDialog {...args} />
+}
+
+// Another app in an iframe, whose header the page cannot grab: the dialog
+// moves by a handle above it
+const FramedDialog: React.FC<DialogProps> = props => (
+  <Dialog aria-label="Framed app" {...props}>
+    <DialogDragHandle>
+      <Stack direction="row" justifyContent="flex-end" sx={{ p: 0.5 }}>
+        <IconButton
+          aria-label="Close"
+          size="small"
+          onClick={event => props.onClose?.(event, 'backdropClick')}
+        >
+          <Icon icon={CrossMedium} />
+        </IconButton>
+      </Stack>
+    </DialogDragHandle>
+    <iframe
+      title="Framed app"
+      srcDoc="<p style='font-family: sans-serif; padding: 16px'>The page gets no pointer event from this iframe.</p>"
+      style={{ border: 0, height: 240 }}
+    />
+  </Dialog>
+)
+
+const OpenableFramedDialog: React.FC<DialogProps> = props => {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Toggle modal</Button>
+      <FramedDialog {...props} open={open} onClose={() => setOpen(false)} />
+    </>
+  )
+}
+
+export const DragHandle: Story = {
+  args: { size: 'medium', draggable: true },
+  render: args => <OpenableFramedDialog {...args} />
+}
+
+// Visual Regression - a draggable dialog, by its title or by a handle
+export const DraggableScreenshot: Story = {
+  tags: ['argos'],
+  render: () => (
+    <Stack spacing={4}>
+      <section>
+        <h3 style={{ marginBottom: '12px' }}>By its title</h3>
+        <Dialog {...staticProps} draggable fullScreen={false}>
+          <DialogTitle>Dialog Title</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              This dialog moves when its title is dragged.
+            </DialogContentText>
+          </DialogContent>
+        </Dialog>
+      </section>
+      <section>
+        <h3 style={{ marginBottom: '12px' }}>By a handle</h3>
+        <FramedDialog {...staticProps} draggable fullScreen={false} />
+      </section>
     </Stack>
   )
 }

@@ -6,28 +6,39 @@ import cx from 'classnames'
 import React from 'react'
 
 import { useBreakpoints } from '../../hooks/useBreakpoints.js'
+import DraggablePaper, { DialogDragContext } from './DraggablePaper.js'
 
 export type DialogSize = 'small' | 'medium' | 'large' | 'full'
 
-export interface DialogProps extends MuiDialogProps {
+export interface DialogProps extends Omit<MuiDialogProps, 'draggable'> {
   /** Paper width. Every size but `small` goes full screen on mobile */
   size?: DialogSize
+  /**
+   * Moved by its title or by a `DialogDragHandle`, inside the window. A full
+   * screen dialog does not move.
+   */
+  draggable?: boolean
 }
 
 const Dialog: React.FC<DialogProps> = ({
   size = 'medium',
   fullScreen,
+  draggable = false,
   classes,
   ...props
 }) => {
   const { isMobile } = useBreakpoints()
+  const isFullScreen = fullScreen ?? (size !== 'small' && isMobile)
 
   return (
-    <MuiDialog
-      fullScreen={fullScreen ?? (size !== 'small' && isMobile)}
-      classes={{ ...classes, paper: cx(size, classes?.paper) }}
-      {...props}
-    />
+    <DialogDragContext.Provider value={draggable && !isFullScreen}>
+      <MuiDialog
+        fullScreen={isFullScreen}
+        classes={{ ...classes, paper: cx(size, classes?.paper) }}
+        PaperComponent={DraggablePaper}
+        {...props}
+      />
+    </DialogDragContext.Provider>
   )
 }
 

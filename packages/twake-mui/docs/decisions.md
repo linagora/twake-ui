@@ -72,3 +72,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
 - Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
+
+## 2026-12-09, [Architecture] Dialog moves by its title or a drag handle
+
+- Decision: `Dialog` takes a `draggable` prop: on desktop, a press on its `DialogTitle` or on a `DialogDragHandle` moves it, inside the window; a full screen dialog (mobile) does not move, and turning `draggable` off puts it back in place. The buttons, links and fields of a title keep their click, the arrow keys stay with the fields (no keyboard drag), and the move cursor is the only visual of the handle: the app puts what it wants in it. Built on `@use-gesture/react`, already a dependency (BottomSheet), with pointer capture so that an iframe under the pointer does not take the drag.
+- Decided by: Camille Moussu (front-end developer), 2026-12-09, [linagora/twake-calendar-frontend#1274](https://github.com/linagora/twake-calendar-frontend/issues/1274): the draggable modal of Twake Calendar moves into twake-mui so every app reuses it, starting with the Twake Mail composer that Contacts and Calendar open in an iframe.
+- Why: Calendar built its own draggable paper, and the Twake guidelines forbid each app rebuilding a component; the composer needs a handle of the host, since the page never gets the pointer events of an iframe and the header of Mail is inside it.
+- Scope: `Dialog`, `DialogDragHandle`, and the dialogs built on `Dialog`, which pass `draggable` through.
