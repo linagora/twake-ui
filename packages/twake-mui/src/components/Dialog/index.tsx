@@ -14,8 +14,8 @@ export interface DialogProps extends Omit<MuiDialogProps, 'draggable'> {
   /** Paper width. Every size but `small` goes full screen on mobile */
   size?: DialogSize
   /**
-   * Moved by its title or by a `DialogDragHandle`, inside the window. A full
-   * screen dialog does not move.
+   * Moved by its title or by a `DialogDragHandle`, inside the window. On
+   * desktop only, and not in full screen.
    */
   draggable?: boolean
 }
@@ -31,7 +31,7 @@ const Dialog: React.FC<DialogProps> = ({
   const isFullScreen = fullScreen ?? (size !== 'small' && isMobile)
 
   return (
-    <DialogDragContext.Provider value={draggable && !isFullScreen}>
+    <DialogDragContext.Provider value={draggable && !isFullScreen && !isMobile}>
       <MuiDialog
         fullScreen={isFullScreen}
         classes={{ ...classes, paper: cx(size, classes?.paper) }}

@@ -51,16 +51,16 @@ const getBounds = (
   }
 }
 
-const findHandle = (
+const isOnHandle = (
   paper: HTMLElement | null,
   target: EventTarget
-): Element | null => {
-  if (!paper || !(target instanceof Element)) return null
-  if (target.closest(interactiveSelector)) return null
+): boolean => {
+  if (!paper || !(target instanceof Element)) return false
+  if (target.closest(interactiveSelector)) return false
   const handle = target.closest(handleSelector)
   // React events bubble through portals: the title of a dialog opened from
   // this one reaches this paper, but is not inside it
-  return handle && paper.contains(handle) ? handle : null
+  return handle !== null && paper.contains(handle)
 }
 
 /**
@@ -68,7 +68,7 @@ const findHandle = (
  * a `DialogDragHandle` moves it.
  */
 const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
-  function DraggablePaper({ onPointerDown, sx, ...props }, ref) {
+  function DraggablePaper({ onPointerDown, onDragStart, sx, ...props }, ref) {
     const isDraggable = useContext(DialogDragContext)
     const paperRef = useRef<HTMLDivElement>(null)
     const handleRef = useForkRef(paperRef, ref)
@@ -106,8 +106,16 @@ const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
       event: React.PointerEvent<HTMLDivElement>
     ): void => {
       onPointerDown?.(event)
-      if (isDraggable && findHandle(paperRef.current, event.target)) {
+      if (isDraggable && isOnHandle(paperRef.current, event.target)) {
         startDrag?.(event)
+      }
+    }
+
+    // The browser would drag the image of a title instead of the dialog
+    const handleDragStart = (event: React.DragEvent<HTMLDivElement>): void => {
+      onDragStart?.(event)
+      if (isDraggable && isOnHandle(paperRef.current, event.target)) {
+        event.preventDefault()
       }
     }
 
@@ -117,6 +125,7 @@ const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
         {...dragHandlers}
         ref={handleRef}
         onPointerDown={handlePointerDown}
+        onDragStart={handleDragStart}
         sx={[isDraggable && handleSx, ...toSxArray(sx)]}
       />
     )

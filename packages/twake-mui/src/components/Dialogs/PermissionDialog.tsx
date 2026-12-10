@@ -7,7 +7,7 @@ import PermissionDialogIcon from './PermissionDialogIcon.js'
 
 export interface PermissionDialogProps extends Pick<
   ConfirmDialogProps,
-  'open' | 'content' | 'actions' | 'actionsLayout' | 'onClose'
+  'open' | 'content' | 'actions' | 'actionsLayout' | 'onClose' | 'draggable'
 > {
   /** Describes the action to be taken */
   icon: React.ComponentProps<typeof Icon>['icon']
@@ -22,7 +22,8 @@ const PermissionDialog = ({
   content,
   actions,
   actionsLayout,
-  onClose
+  onClose,
+  draggable
 }: PermissionDialogProps): React.ReactElement => (
   <ConfirmDialog
     open={open}
@@ -50,6 +51,7 @@ const PermissionDialog = ({
     actions={actions}
     actionsLayout={actionsLayout}
     onClose={onClose}
+    draggable={draggable}
   />
 )
 
