@@ -30,6 +30,7 @@ import {
   Bottom,
   CheckCircle,
   CheckSquare,
+  CheckboxBlank,
   Icon,
   IconProps,
   Info,
@@ -1047,7 +1048,10 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
     }
   },
   MuiCheckbox: {
-    defaultProps: { checkedIcon: <Icon icon={CheckSquare} /> },
+    defaultProps: {
+      icon: <Icon icon={CheckboxBlank} />,
+      checkedIcon: <Icon icon={CheckSquare} />
+    },
     styleOverrides: {
       root: ({ theme }) => ({
         padding: 8,
