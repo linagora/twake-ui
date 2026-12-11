@@ -1,3 +1,10 @@
+## @linagora/twake-mui [23.2.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.0...@linagora/twake-mui@23.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **twake-mui:** make the selected segmented tab visible in dark ([#299](https://github.com/linagora/twake-ui/issues/299)) ([c442383](https://github.com/linagora/twake-ui/commit/c442383b4e95d3417cef58ccdb1ecdee676c4932))
+
 # @linagora/twake-mui [23.2.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.1.1...@linagora/twake-mui@23.2.0) (2026-12-07)
 
 
