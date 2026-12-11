@@ -76,6 +76,7 @@ function connect(
 
   const attach = (doc: Document): void => {
     mirrorStyles(document, doc)
+    shareFocusedClipboard(window, doc)
     followRegion(doc, reportRegion, followFocus(document))
     body = doc.body
     settle('connected')
@@ -117,6 +118,21 @@ function followFocus(app: Document): () => HTMLElement | null {
     if (event.target !== app.body) last = event.target as HTMLElement
   })
   return () => (last?.isConnected ? last : null)
+}
+
+/**
+ * The clipboard of the app is the overlay's while the overlay has the focus:
+ * a browser lets only the focused document write to the clipboard, and a
+ * dialog on the overlay holds it
+ */
+export function shareFocusedClipboard(app: Window, overlay: Document): void {
+  const overlayNavigator = overlay.defaultView?.navigator
+  if (overlayNavigator === undefined) return
+  const appClipboard = app.navigator.clipboard
+  Object.defineProperty(app.navigator, 'clipboard', {
+    configurable: true,
+    get: () => (overlay.hasFocus() ? overlayNavigator.clipboard : appClipboard)
+  })
 }
 
 /**
