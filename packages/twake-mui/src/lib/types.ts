@@ -9,6 +9,7 @@ export type TwakeColorScheme = 'light' | 'dark' | 'contrast'
 
 export type PaletteJson = typeof paletteJson
 export type PaletteColor = PaletteJson['Primary']
+export type PrimaryRamp = Omit<PaletteColor, 'ContrastText'>
 export type GreyPalette = PaletteJson['Grey']
 export type CommonColor = PaletteJson['Common']
 export type AvatarPalette = PaletteJson['Avatar']
@@ -94,6 +95,14 @@ declare module '@mui/material/styles' {
 
   interface CssThemeVariables {
     enabled: true
+  }
+
+  interface Theme {
+    ramp: { primary: PrimaryRamp }
+  }
+
+  interface ThemeOptions {
+    ramp?: { primary: PrimaryRamp }
   }
 
   interface TypographyVariants {
