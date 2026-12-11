@@ -1256,7 +1256,12 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
             borderRadius: 99,
             zIndex: 0,
             boxShadow: theme.vars.shadows[1],
-            backgroundColor: theme.vars.palette.background.paper
+            backgroundColor: theme.vars.palette.background.paper,
+            ...theme.applyStyles('dark', {
+              // MUI's Color type stops at A700
+              backgroundColor:
+                'color-mix(in srgb, var(--twake-palette-grey-A900) 90%, transparent)'
+            })
           },
           [`& .${tabsClasses.fixed}`]: { overflow: 'visible !important' },
           [`& .${tabsClasses.scrollButtons}`]: { borderRadius: 99 },
