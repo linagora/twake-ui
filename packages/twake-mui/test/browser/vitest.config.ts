@@ -28,6 +28,9 @@ export default defineConfig({
     dedupe: ['react', 'react-dom']
   },
   test: {
+    // Specs that drag and scroll with a real mouse slow each other down, and
+    // the ones that follow an animation then miss its steps
+    fileParallelism: false,
     projects: [
       {
         extends: true,

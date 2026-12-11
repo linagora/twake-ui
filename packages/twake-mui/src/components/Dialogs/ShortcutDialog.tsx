@@ -18,13 +18,16 @@ export interface ShortcutDialogProps {
   /** Called with the file name and the URL of the shortcut */
   onSave: SaveShortcut
   onClose: () => void
+  /** Moved by its title, see `Dialog` */
+  draggable?: boolean
 }
 
 /** Creates or edits a shortcut to a URL. Must be rendered within an `AlertProvider` */
 const ShortcutDialog = ({
   shortcut,
   onSave,
-  onClose
+  onClose,
+  draggable
 }: ShortcutDialogProps): React.ReactElement => {
   useExtendI18n(locales)
   const { t } = useI18n()
@@ -55,6 +58,7 @@ const ShortcutDialog = ({
   return (
     <ConfirmDialog
       open
+      draggable={draggable}
       title={t(
         isEditing
           ? 'Dialogs.shortcut.editTitle'
