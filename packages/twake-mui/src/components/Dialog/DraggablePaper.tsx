@@ -17,6 +17,8 @@ export const DialogDragContext = createContext(false)
 
 type Offset = [number, number]
 
+const origin: Offset = [0, 0]
+
 const handleSx = {
   [`& :is(${handleSelector})`]: {
     cursor: 'move',
@@ -34,20 +36,33 @@ const toSxArray = (
       ? [sx as Exclude<SxProps<Theme>, readonly unknown[]>]
       : []
 
+const chain =
+  <E,>(
+    first: ((event: E) => void) | undefined,
+    second: ((event: E) => void) | undefined
+  ) =>
+  (event: E): void => {
+    first?.(event)
+    second?.(event)
+  }
+
 /** Offsets that keep the whole paper inside the window */
 const getBounds = (
   paper: HTMLElement,
   [x, y]: Offset
 ): { left: number; right: number; top: number; bottom: number } => {
   const rect = paper.getBoundingClientRect()
+  // Not the window of the app when the dialog shows in another frame, as in
+  // the overlay of TwakeSpace
+  const { innerWidth, innerHeight } = paper.ownerDocument.defaultView ?? window
   const left = x - rect.left
   const top = y - rect.top
   return {
     left,
     // A paper larger than the window keeps its left and top edges in view
-    right: Math.max(left, x + window.innerWidth - rect.right),
+    right: Math.max(left, x + innerWidth - rect.right),
     top,
-    bottom: Math.max(top, y + window.innerHeight - rect.bottom)
+    bottom: Math.max(top, y + innerHeight - rect.bottom)
   }
 }
 
@@ -55,9 +70,11 @@ const isOnHandle = (
   paper: HTMLElement | null,
   target: EventTarget
 ): boolean => {
-  if (!paper || !(target instanceof Element)) return false
-  if (target.closest(interactiveSelector)) return false
-  const handle = target.closest(handleSelector)
+  // No `instanceof`: in another frame, elements are of another `Element` class
+  const element = target as Partial<Element>
+  if (!paper || !element.closest) return false
+  if (element.closest(interactiveSelector)) return false
+  const handle = element.closest(handleSelector)
   // React events bubble through portals: the title of a dialog opened from
   // this one reaches this paper, but is not inside it
   return handle !== null && paper.contains(handle)
@@ -68,46 +85,62 @@ const isOnHandle = (
  * a `DialogDragHandle` moves it.
  */
 const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
-  function DraggablePaper({ onPointerDown, onDragStart, sx, ...props }, ref) {
+  function DraggablePaper(
+    {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+      onLostPointerCapture,
+      onDragStart,
+      style,
+      sx,
+      ...props
+    },
+    ref
+  ) {
     const isDraggable = useContext(DialogDragContext)
     const paperRef = useRef<HTMLDivElement>(null)
     const handleRef = useForkRef(paperRef, ref)
-    const offset = useRef<Offset>([0, 0])
+    const offset = useRef<Offset | null>(null)
 
     const bind = useDrag(
       ({ offset: [x, y] }) => {
         offset.current = [x, y]
         if (paperRef.current) {
-          paperRef.current.style.transform = `translate(${x}px, ${y}px)`
+          paperRef.current.style.transform =
+            `translate(${x}px, ${y}px) ${style?.transform ?? ''}`.trim()
         }
       },
       {
         enabled: isDraggable,
-        from: () => offset.current,
+        from: () => offset.current ?? origin,
         bounds: () =>
           paperRef.current
-            ? getBounds(paperRef.current, offset.current)
+            ? getBounds(paperRef.current, offset.current ?? origin)
             : { left: 0, right: 0, top: 0, bottom: 0 },
         // The arrow keys belong to the fields of the dialog
-        keys: false
+        pointer: { keys: false }
       }
     )
 
     // Back to its place when it stops being draggable (expanded, full screen)
     useEffect(() => {
-      if (isDraggable) return
-      offset.current = [0, 0]
-      if (paperRef.current) paperRef.current.style.transform = ''
-    }, [isDraggable])
+      if (isDraggable || !offset.current) return
+      offset.current = null
+      if (paperRef.current) {
+        paperRef.current.style.transform = style?.transform ?? ''
+      }
+    }, [isDraggable, style?.transform])
 
-    const { onPointerDown: startDrag, ...dragHandlers } = bind()
+    const drag: React.DOMAttributes<HTMLDivElement> = bind()
 
     const handlePointerDown = (
       event: React.PointerEvent<HTMLDivElement>
     ): void => {
       onPointerDown?.(event)
       if (isDraggable && isOnHandle(paperRef.current, event.target)) {
-        startDrag?.(event)
+        drag.onPointerDown?.(event)
       }
     }
 
@@ -122,9 +155,16 @@ const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
     return (
       <Paper
         {...props}
-        {...dragHandlers}
         ref={handleRef}
+        style={style}
         onPointerDown={handlePointerDown}
+        onPointerMove={chain(onPointerMove, drag.onPointerMove)}
+        onPointerUp={chain(onPointerUp, drag.onPointerUp)}
+        onPointerCancel={chain(onPointerCancel, drag.onPointerCancel)}
+        onLostPointerCapture={chain(
+          onLostPointerCapture,
+          drag.onLostPointerCapture
+        )}
         onDragStart={handleDragStart}
         sx={[isDraggable && handleSx, ...toSxArray(sx)]}
       />

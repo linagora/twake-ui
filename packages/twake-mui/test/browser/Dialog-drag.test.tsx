@@ -130,6 +130,78 @@ describe('a draggable Dialog', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
+  it('leaves the arrow keys to its fields', async () => {
+    render(<Example draggable />)
+    const before = positionOf(paper())
+
+    screen.getByRole('button', { name: 'Action' }).focus()
+    await userEvent.keyboard('{ArrowRight}{ArrowDown}')
+
+    expect(positionOf(paper())).toEqual(before)
+  })
+
+  it('calls the pointer callbacks of its paper', async () => {
+    const callbacks = {
+      onPointerDown: vi.fn(),
+      onPointerMove: vi.fn(),
+      onPointerUp: vi.fn(),
+      onLostPointerCapture: vi.fn()
+    }
+    render(<Example draggable slotProps={{ paper: callbacks }} />)
+    const before = positionOf(paper())
+
+    await drag(screen.getByText('Title'), { x: 100, y: 60 })
+
+    expect(positionOf(paper())).not.toEqual(before)
+    Object.values(callbacks).forEach(callback => {
+      expect(callback).toHaveBeenCalled()
+    })
+  })
+
+  it('adds to the transform of its paper', async () => {
+    const slotProps = { paper: { style: { transform: 'translateX(40px)' } } }
+    const { rerender } = render(<Example draggable slotProps={slotProps} />)
+    const before = positionOf(paper())
+
+    await drag(screen.getByText('Title'), { x: -100, y: 60 })
+    expect(positionOf(paper()).x - before.x).toBeCloseTo(-100, 0)
+
+    rerender(<Example slotProps={slotProps} />)
+    expect(positionOf(paper())).toEqual(before)
+  })
+
+  it('moves in the document of another frame, inside its window', async () => {
+    const frame = document.createElement('iframe')
+    frame.title = 'overlay'
+    frame.style.cssText =
+      'position: fixed; top: 0; left: 0; width: 800px; height: 600px; border: 0'
+    document.body.append(frame)
+    const overlay = frame.contentDocument as Document
+    render(<Example draggable size="small" container={overlay.body} />)
+    document.querySelectorAll('style').forEach(style => {
+      overlay.head.append(style.cloneNode(true))
+    })
+    const title = page
+      .frameLocator(page.getByTitle('overlay'))
+      .getByText('Title')
+    const overlayPaper = overlay.querySelector(
+      '.MuiDialog-paper'
+    ) as HTMLElement
+    const before = positionOf(overlayPaper)
+
+    await userEvent.dragAndDrop(title, title, {
+      sourcePosition: { x: 5, y: 5 },
+      targetPosition: { x: 1000, y: 5 },
+      force: true,
+      steps: 5
+    })
+
+    const { left, right } = overlayPaper.getBoundingClientRect()
+    frame.remove()
+    expect(left).toBeGreaterThan(before.x)
+    expect(right).toBeCloseTo(800, 0)
+  })
+
   it('shows a move cursor on its title and handle', () => {
     render(<Example draggable />)
 
@@ -147,6 +219,16 @@ describe('a Dialog that does not drag', () => {
 
     expect(positionOf(paper())).toEqual(before)
     expect(getComputedStyle(screen.getByText('Title')).cursor).not.toBe('move')
+  })
+
+  it('keeps the transform of its paper', () => {
+    render(
+      <Example
+        slotProps={{ paper: { style: { transform: 'translateX(40px)' } } }}
+      />
+    )
+
+    expect(paper().style.transform).toBe('translateX(40px)')
   })
 
   it('stays in place in full screen', async () => {
