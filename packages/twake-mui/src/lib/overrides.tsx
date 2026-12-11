@@ -1259,7 +1259,8 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
             backgroundColor: theme.vars.palette.background.paper,
             ...theme.applyStyles('dark', {
               // MUI's Color type stops at A700
-              backgroundColor: 'var(--twake-palette-grey-A900)'
+              backgroundColor:
+                'color-mix(in srgb, var(--twake-palette-grey-A900) 90%, transparent)'
             })
           },
           [`& .${tabsClasses.fixed}`]: { overflow: 'visible !important' },

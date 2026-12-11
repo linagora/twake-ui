@@ -15,11 +15,13 @@ describe('segmented Tabs', () => {
     `& .${tabsClasses.indicator}`
   ] as Styles
 
-  it('draws the selected pill in grey A900 in the dark scheme', () => {
+  it('draws the selected pill in grey A900 at 90% in the dark scheme', () => {
     const dark = Object.entries(indicator).find(([selector]) =>
       selector.includes('dark')
     )?.[1] as Styles | undefined
-    expect(dark?.backgroundColor).toBe('var(--twake-palette-grey-A900)')
+    expect(dark?.backgroundColor).toBe(
+      'color-mix(in srgb, var(--twake-palette-grey-A900) 90%, transparent)'
+    )
   })
 
   it('emits the grey A900 variable in the dark scheme', () => {
