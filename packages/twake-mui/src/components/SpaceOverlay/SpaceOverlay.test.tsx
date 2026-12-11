@@ -12,6 +12,7 @@ import {
   computeOverlayRegion,
   connectSpaceOverlay,
   mirrorStyles,
+  shareFocusedClipboard,
   type SpaceOverlay,
   type SpaceOverlayStatus
 } from './connectSpaceOverlay.js'
@@ -233,6 +234,49 @@ describe('mirrorStyles', () => {
       )
     ).toHaveLength(1)
     app.remove()
+    frame.remove()
+  })
+})
+
+describe('shareFocusedClipboard', () => {
+  const appClipboard = { writeText: vi.fn() }
+  const overlayClipboard = { writeText: vi.fn() }
+
+  const share = (): { overlay: Document; frame: HTMLIFrameElement } => {
+    const frame = document.createElement('iframe')
+    document.body.appendChild(frame)
+    const overlay = frame.contentDocument
+    if (overlay === null) throw new Error('The frame has no document')
+    Object.defineProperty(navigator, 'clipboard', {
+      value: appClipboard,
+      configurable: true
+    })
+    Object.defineProperty(overlay.defaultView?.navigator, 'clipboard', {
+      value: overlayClipboard,
+      configurable: true
+    })
+    shareFocusedClipboard(window, overlay)
+    return { overlay, frame }
+  }
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'clipboard')
+    vi.restoreAllMocks()
+  })
+
+  it('copies through the overlay while a dialog there has the focus', () => {
+    const { overlay, frame } = share()
+    vi.spyOn(overlay, 'hasFocus').mockReturnValue(true)
+
+    expect(navigator.clipboard).toBe(overlayClipboard)
+    frame.remove()
+  })
+
+  it('copies through the app while the overlay has no focus', () => {
+    const { overlay, frame } = share()
+    vi.spyOn(overlay, 'hasFocus').mockReturnValue(false)
+
+    expect(navigator.clipboard).toBe(appClipboard)
     frame.remove()
   })
 })
