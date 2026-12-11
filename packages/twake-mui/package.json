@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/linagora/twake-ui.git",
+    "url": "git+https://github.com/linagora/twake-ui.git",
     "directory": "packages/twake-mui"
   },
   "keywords": [
