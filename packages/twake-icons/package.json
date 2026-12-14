@@ -41,7 +41,7 @@
   },
   "scripts": {
     "check:barrel": "node scripts/check-barrel.mjs",
-    "build": "npm run build:barrel && tsup",
+    "build": "npm run clean && npm run build:barrel && tsup",
     "build:barrel": "node scripts/generate-barrel.mjs",
     "build:doc": "storybook build --output-dir storybook-static",
     "build:icons": "npm run svgo && npm run makeSvgr && npm run sprite",
