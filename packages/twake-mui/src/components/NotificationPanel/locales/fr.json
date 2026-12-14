@@ -1,0 +1,23 @@
+{
+  "NotificationPanel": {
+    "title": "Notifications",
+    "filter": "Filtrer",
+    "more": "Plus d'options",
+    "close": "Fermer",
+    "today": "Aujourd'hui",
+    "thisWeek": "Cette semaine",
+    "earlier": "Plus anciennes",
+    "now": "Maintenant",
+    "yesterday": "Hier"
+  },
+  "NotificationItem": {
+    "unread": "Non lue",
+    "markAsRead": "Marquer comme lue",
+    "markAsUnread": "Marquer comme non lue",
+    "archive": "Archiver",
+    "done": "Fait",
+    "refused": "Action refusée",
+    "failed": "Échec de l'action",
+    "open": "Ouvrir"
+  }
+}
