@@ -8,6 +8,8 @@ Icon library for Twake applications. Provides SVG icons and illustrations as Rea
 npm install @linagora/twake-icons
 ```
 
+The ESM build imports `mime` (ES2020): your bundler must parse ES2020 in `node_modules`, or transpile `mime` with your app code.
+
 ## Usage
 
 ### Import individual icons (tree-shakeable)
