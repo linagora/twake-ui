@@ -36,6 +36,17 @@ const contacts: Member[] = [
   }
 ]
 
+const longEmail =
+  'hard-coded-example-of-a-very-long-email-address-for-the-chip@example.com'
+
+const longEmailMember: Member = {
+  id: longEmail,
+  name: longEmail,
+  subtitle: '-',
+  email: longEmail,
+  initials: 'H'
+}
+
 const roles = [
   { value: 'readWrite', label: 'Can edit' },
   { value: 'readOnly', label: 'Can view' }
@@ -170,6 +181,15 @@ export const Screenshot: Story = {
         <MemberAutocomplete
           value={[contacts[0], contacts[1], contacts[3]]}
           title="Add people"
+          onChange={noop}
+          onSubmit={noop}
+        />
+      </Section>
+      <Section title="Very long email">
+        <MemberAutocomplete
+          value={[longEmailMember]}
+          roles={roles}
+          role="readWrite"
           onChange={noop}
           onSubmit={noop}
         />

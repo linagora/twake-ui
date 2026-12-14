@@ -25,6 +25,7 @@ const makeFieldSx = ({
   hasMembers: boolean
 }): SxProps<Theme> => ({
   flexGrow: 1,
+  minWidth: 0,
   '&& .MuiOutlinedInput-root.MuiAutocomplete-inputRoot': {
     padding: '.375rem .5625rem',
     ...(actionsWidth > 0 && {
