@@ -1,3 +1,10 @@
+## @linagora/twake-mui [23.2.2](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.1...@linagora/twake-mui@23.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep the send button in place with a long member chip ([7615d2e](https://github.com/linagora/twake-ui/commit/7615d2ed39bca17454aa26ef818932af8b625078))
+
 ## @linagora/twake-mui [23.2.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.0...@linagora/twake-mui@23.2.1) (2026-12-11)
 
 
