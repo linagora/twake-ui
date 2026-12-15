@@ -29,7 +29,10 @@
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
-  "sideEffects": true,
+  "sideEffects": [
+    "./dist/Icon/styles.js",
+    "./src/Icon/styles.ts"
+  ],
   "files": [
     "dist",
     "README.md",
