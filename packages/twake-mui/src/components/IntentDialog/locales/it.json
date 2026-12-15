@@ -1,0 +1,8 @@
+{
+  "IntentDialog": {
+    "loading": "Caricamento…",
+    "unavailable": "Questa app non può essere aperta qui.",
+    "retry": "Riprova",
+    "openInNewTab": "Apri in una nuova scheda"
+  }
+}

@@ -104,6 +104,7 @@ export { default as ExtendableFab } from './components/ExtendableFab/index.js'
 export { default as Filename } from './components/Filename/index.js'
 export { default as FilePath } from './components/FilePath/index.js'
 export { default as FilePathLink } from './components/FilePathLink/index.js'
+export { default as IntentDialog } from './components/IntentDialog/index.js'
 export { default as IntentHeader } from './components/IntentHeader/index.js'
 export { default as ListItem } from './components/ListItem/index.js'
 export { default as ListItemButton } from './components/ListItemButton/index.js'
@@ -339,6 +340,12 @@ export type {
 export type { FilenameProps } from './components/Filename/index.js'
 export type { FilePathProps } from './components/FilePath/index.js'
 export type { FilePathLinkProps } from './components/FilePathLink/index.js'
+export type {
+  IntentCreate,
+  IntentDialogProps,
+  IntentSize,
+  IntentStartOptions
+} from './components/IntentDialog/index.js'
 export type { IntentHeaderProps } from './components/IntentHeader/index.js'
 export type {
   ListItemProps,
