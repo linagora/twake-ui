@@ -54,6 +54,7 @@ const PermissionDialogExample: React.FC<StandardDialogProps> = ({
   content,
   actions,
   actionsLayout,
+  draggable,
   onClose
 }) => (
   <PermissionDialog
@@ -63,6 +64,7 @@ const PermissionDialogExample: React.FC<StandardDialogProps> = ({
     content={content}
     actions={actions}
     actionsLayout={actionsLayout}
+    draggable={draggable}
     onClose={onClose}
   />
 )
@@ -202,6 +204,7 @@ interface StoryArgs extends Pick<
   | 'disableTitleAutoPadding'
   | 'disableGutters'
   | 'fullScreen'
+  | 'draggable'
 > {
   dialog: DialogName
   contentLength: 'short' | 'long'
@@ -300,6 +303,7 @@ const meta: Meta<StoryArgs> = {
     disableTitleAutoPadding: { control: 'boolean' },
     disableGutters: { control: 'boolean' },
     fullScreen: { control: 'boolean' },
+    draggable: { control: 'boolean' },
     longTitle: { control: 'boolean' },
     hideTitle: { control: 'boolean' },
     showActions: { control: 'boolean' },
@@ -317,6 +321,7 @@ const meta: Meta<StoryArgs> = {
     disableTitleAutoPadding: false,
     disableGutters: false,
     fullScreen: false,
+    draggable: false,
     longTitle: false,
     hideTitle: false,
     showActions: true,
