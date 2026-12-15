@@ -1,0 +1,8 @@
+{
+  "IntentDialog": {
+    "loading": "Đang tải…",
+    "unavailable": "Không thể mở ứng dụng này tại đây.",
+    "retry": "Thử lại",
+    "openInNewTab": "Mở trong thẻ mới"
+  }
+}

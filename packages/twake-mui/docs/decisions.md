@@ -79,3 +79,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Camille Moussu (front-end developer), 2026-12-10, [#298](https://github.com/linagora/twake-ui/pull/298)
 - Why: Calendar built its own draggable paper, and the Twake guidelines forbid each app rebuilding a component; the composer of Twake Mail, in an iframe, needs a handle of the host, since the page never gets the pointer events of an iframe.
 - Scope: `Dialog`, `DialogDragHandle`, and every dialog built on `Dialog` (`Dialogs`, `SpotModal`, `NestedSelectResponsive`, `ConfirmDialogProvider`).
+
+## 2026-12-15, [Architecture] IntentDialog gets the intent function from the app
+
+- Decision: `IntentDialog` takes `create`, the `create` of an `Intents` of cozy-interapp built by the app (`new Intents({ client })` or `new Intents({ fetch })`), as the `create` prop of `IntentDialogOpener` in cozy-ui-plus; twake-mui does not depend on cozy-interapp nor on cozy-client.
+- Decided by: Crash-- (CTO), 2026-12-15, [linagora/twake-ui#309](https://github.com/linagora/twake-ui/pull/309)
+- Why: each app already builds its `Intents` its own way (cozy-client in Mail, the `fetchJSON` of twake-sdk in Contacts and Chat), and a dependency would tie every app of twake-mui to one cozy-interapp version.
+- Scope: `IntentDialog`; the apps bring cozy-interapp 0.24.1 or later.
+
+## 2026-12-15, [UX] How an intent dialog waits, fails and closes
+
+- Decision: `IntentDialog` waits 30 seconds for the service to call `notifyReadyToUse`, then fails. It does not check beforehand whether an app serves the intent: the stack decides, and a failure offers a retry and, when the app gives one, a link to the page of the service in a new tab, opened by the click itself. `hideCross` and `showCross` of the service say whether closing is allowed: no close button, no Escape and no click beside the dialog while it is not.
+- Decided by: Crash-- (CTO), 2026-12-15, [linagora/twake-ui#309](https://github.com/linagora/twake-ui/pull/309)
+- Why: a service that never says it is ready (app missing, signed out, unreachable) would leave the dialog loading, and a check by the front would duplicate what the stack knows.
+- Scope: `IntentDialog`; the services it frames must call `notifyReadyToUse`.
