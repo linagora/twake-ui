@@ -10,7 +10,7 @@ const files = fs
 const content = files
   .map(f => {
     const name = f.replace('.tsx', '')
-    return `export { default as ${name} } from './${name}'`
+    return `export { default as ${name} } from './${name}.js'`
   })
   .join('\n')
 

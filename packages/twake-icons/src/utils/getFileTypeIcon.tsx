@@ -1,7 +1,7 @@
 import mime from 'mime'
 import type { ReactElement, SVGProps } from 'react'
 
-import { mimeToIcon, defaultIcon } from './fileTypeIcons'
+import { mimeToIcon, defaultIcon } from './fileTypeIcons.js'
 
 /**
  * Returns the appropriate icon component for a given attachment

@@ -9,7 +9,7 @@ import {
   FileTypeText,
   FileTypeVideo,
   FileTypeZip
-} from '../Icons'
+} from '../Icons/index.js'
 
 /**
  * Maps MIME types to their corresponding icon components
