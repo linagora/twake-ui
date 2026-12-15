@@ -1,6 +1,6 @@
 import React from 'react'
 
-import iconSpriteContent from './icons-sprite'
+import iconSpriteContent from './icons-sprite.js'
 
 function Sprite(): React.ReactElement | null {
   if (!iconSpriteContent) return null

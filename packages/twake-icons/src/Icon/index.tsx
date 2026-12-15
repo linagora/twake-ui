@@ -5,7 +5,7 @@ import React, {
   type SVGAttributes
 } from 'react'
 
-import './styles'
+import './styles.js'
 
 const DEFAULT_SIZE = '16'
 
