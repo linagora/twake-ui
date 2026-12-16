@@ -15,6 +15,8 @@ import {
 export interface ShortcutDialogProps {
   /** Shortcut to edit, which prefills the fields */
   shortcut?: { name?: string; url?: string }
+  /** Moved by its title, see `Dialog` */
+  draggable?: boolean
   /** Called with the file name and the URL of the shortcut */
   onSave: SaveShortcut
   onClose: () => void
@@ -23,6 +25,7 @@ export interface ShortcutDialogProps {
 /** Creates or edits a shortcut to a URL. Must be rendered within an `AlertProvider` */
 const ShortcutDialog = ({
   shortcut,
+  draggable,
   onSave,
   onClose
 }: ShortcutDialogProps): React.ReactElement => {
@@ -55,6 +58,7 @@ const ShortcutDialog = ({
   return (
     <ConfirmDialog
       open
+      draggable={draggable}
       title={t(
         isEditing
           ? 'Dialogs.shortcut.editTitle'

@@ -18,6 +18,8 @@ export interface InstallFlagshipAppDialogProps {
   appStoreUrl?: string
   /** Image of a QR code leading to the download page of the app */
   QRCode?: string
+  /** Moved by its title, see `Dialog` */
+  draggable?: boolean
 }
 
 /** Invites to install the mobile app, through a QR code or the stores */
@@ -25,7 +27,8 @@ const InstallFlagshipAppDialog = ({
   onClose,
   playStoreUrl = 'https://play.google.com/store/apps/details?id=io.cozy.flagship.mobile',
   appStoreUrl = 'https://apps.apple.com/app/my-cozy/id1600636174',
-  QRCode = defaultQrCode
+  QRCode = defaultQrCode,
+  draggable
 }: InstallFlagshipAppDialogProps): React.ReactElement => {
   useExtendI18n(locales)
   const { t } = useI18n()
@@ -35,6 +38,7 @@ const InstallFlagshipAppDialog = ({
       open
       size="small"
       onClose={onClose}
+      draggable={draggable}
       componentsProps={{ dialogTitle: { className: 'u-pt-2-half' } }}
       title={
         <Link

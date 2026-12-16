@@ -14,6 +14,8 @@ import type { NestedSelectHeaderProps, NestedSelectProps } from './types.js'
 
 export interface NestedSelectModalProps extends NestedSelectProps {
   onClose?: DialogLayoutProps['onClose']
+  /** Moved by its title, see `Dialog` */
+  draggable?: boolean
 }
 
 interface DialogLayoutContextValue extends DialogLayout {
@@ -75,9 +77,15 @@ const NestedSelectDialogContent = ({
 /** NestedSelect in a dialog, with a back button to the parent list */
 const NestedSelectModal = ({
   onClose,
+  draggable,
   ...props
 }: NestedSelectModalProps): React.ReactElement => {
-  const layout = useDialogLayout({ open: true, onClose, disableGutters: true })
+  const layout = useDialogLayout({
+    open: true,
+    onClose,
+    draggable,
+    disableGutters: true
+  })
 
   return (
     <Dialog {...layout.dialogProps}>
