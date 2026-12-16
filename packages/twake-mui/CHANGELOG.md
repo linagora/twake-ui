@@ -1,3 +1,11 @@
+# @linagora/twake-mui [23.3.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.2...@linagora/twake-mui@23.3.0) (2026-12-16)
+
+
+### Features
+
+* **twake-mui:** Let every dialog be draggable ([706b24c](https://github.com/linagora/twake-ui/commit/706b24cecec67abbc1c7e29f489cebf1c12410da))
+* **twake-mui:** Make Dialog draggable by its title or a drag handle ([353cb23](https://github.com/linagora/twake-ui/commit/353cb231c8b2159f82929ab2c7164899658aad4b)), closes [linagora/twake-calendar-frontend#1274](https://github.com/linagora/twake-calendar-frontend/issues/1274)
+
 ## @linagora/twake-mui [23.2.2](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.1...@linagora/twake-mui@23.2.2) (2026-12-14)
 
 
