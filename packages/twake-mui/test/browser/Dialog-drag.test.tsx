@@ -18,8 +18,13 @@ import { theme } from '../../src/lib/theme'
 
 const Example = ({
   onClick,
+  extraHeight = 0,
   ...props
-}: Partial<DialogProps> & { onClick?: () => void }): React.ReactElement => (
+}: Partial<DialogProps> & {
+  onClick?: () => void
+  /** Grows the content by this many pixels */
+  extraHeight?: number
+}): React.ReactElement => (
   <ThemeProvider theme={theme}>
     <Dialog open aria-labelledby="title" {...props}>
       <DialogTitle id="title">
@@ -29,6 +34,7 @@ const Example = ({
       <DialogContent>
         <p>Content</p>
         <iframe title="frame" srcDoc="<p>Frame</p>" width={300} height={200} />
+        <div style={{ height: extraHeight }} />
       </DialogContent>
     </Dialog>
   </ThemeProvider>
@@ -265,6 +271,52 @@ describe('a draggable Dialog', () => {
     frame.remove()
     expect(left).toBeGreaterThan(before.x)
     expect(right).toBeCloseTo(800, 0)
+  })
+
+  it('stays inside the window when it grows, where it was moved', async () => {
+    const { rerender } = render(<Example draggable />)
+    await drag(screen.getByText('Title'), { x: 200, y: 2000 })
+    const moved = paper().getBoundingClientRect()
+    expect(moved.bottom).toBeCloseTo(800, 0)
+
+    rerender(<Example draggable extraHeight={200} />)
+
+    await expect
+      .poll(() => paper().getBoundingClientRect().bottom)
+      .toBeCloseTo(800, 0)
+    expect(paper().getBoundingClientRect().height).toBeGreaterThan(moved.height)
+    expect(paper().getBoundingClientRect().left).toBeCloseTo(moved.left, 0)
+  })
+
+  it('keeps its move when it grows inside the window', async () => {
+    const { rerender } = render(<Example draggable />)
+    await drag(screen.getByText('Title'), { x: -100, y: 0 })
+    const { transform } = paper().style
+    const { left } = paper().getBoundingClientRect()
+
+    rerender(<Example draggable extraHeight={50} />)
+    await new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    )
+
+    expect(paper().style.transform).toBe(transform)
+    expect(paper().getBoundingClientRect().left).toBeCloseTo(left, 0)
+  })
+
+  it('stays inside the window when the window gets smaller', async () => {
+    render(<Example draggable />)
+    await drag(screen.getByText('Title'), { x: 2000, y: 0 })
+    const { top } = paper().getBoundingClientRect()
+
+    await page.viewport(1000, 800)
+    try {
+      await expect
+        .poll(() => paper().getBoundingClientRect().right)
+        .toBeCloseTo(1000, 0)
+      expect(paper().getBoundingClientRect().top).toBeCloseTo(top, 0)
+    } finally {
+      await page.viewport(1280, 800)
+    }
   })
 
   it('shows a move cursor on its title and handle', () => {
