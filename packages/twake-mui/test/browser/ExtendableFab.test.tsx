@@ -37,7 +37,11 @@ const List = ({ delay = DELAY }: { delay?: number }): React.ReactElement => {
 const sleep = (ms: number): Promise<void> =>
   new Promise(resolve => setTimeout(resolve, ms))
 
-/** Widths of the button on each frame while it unfolds after a scroll */
+/**
+ * Widths of the button on each frame while it unfolds after a scroll, from
+ * the first frame it is a square after the last scroll event: the list goes on
+ * scrolling a little after the wheel stops, which folds the button again
+ */
 const widthsAfterScroll = async (): Promise<{
   folded: number
   frames: number[]
@@ -57,12 +61,21 @@ const widthsAfterScroll = async (): Promise<{
   expect(isSquare()).toBe(true)
   const folded = button.getBoundingClientRect().width
 
-  const frames: number[] = []
-  const end = performance.now() + DELAY + 600
-  while (performance.now() < end) {
-    await new Promise(requestAnimationFrame)
-    frames.push(button.getBoundingClientRect().width)
+  let frames: number[] = []
+  let start: number | null = null
+  const restart = (): void => {
+    frames = []
+    start = null
   }
+  list.addEventListener('scroll', restart)
+  const timeout = performance.now() + 5000
+  while (start === null || performance.now() < start + DELAY + 600) {
+    expect(performance.now()).toBeLessThan(timeout)
+    await new Promise(requestAnimationFrame)
+    if (start === null && isSquare()) start = performance.now()
+    if (start !== null) frames.push(button.getBoundingClientRect().width)
+  }
+  list.removeEventListener('scroll', restart)
   return { folded, frames }
 }
 
