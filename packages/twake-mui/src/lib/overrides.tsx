@@ -41,6 +41,7 @@ import {
 } from '@linagora/twake-icons'
 
 import AccordionExpandIcon from '../components/AccordionExpandIcon/index.js'
+import { dialogMaxWidths } from '../components/Dialog/sizes.js'
 import { radius } from './radius.js'
 
 export const alertSeverities = [
@@ -651,7 +652,7 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
       paper: ({ theme }) => ({
         width: '100%',
         '&.small': {
-          maxWidth: 480,
+          maxWidth: dialogMaxWidths.small,
           [theme.breakpoints.down('lg')]: {
             margin: 16,
             padding: '0 8px 8px',
@@ -661,8 +662,8 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
             '& .dialogDivider': { marginLeft: -8, marginRight: -8 }
           }
         },
-        '&.medium': { maxWidth: 544 },
-        '&.large': { maxWidth: 800 },
+        '&.medium': { maxWidth: dialogMaxWidths.medium },
+        '&.large': { maxWidth: dialogMaxWidths.large },
         '&.full': { maxWidth: '100%' }
       }),
       container: {

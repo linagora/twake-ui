@@ -33,7 +33,7 @@ const handleSx = {
   }
 } satisfies SxProps<Theme>
 
-const toSxArray = (
+export const toSxArray = (
   sx: PaperProps['sx']
 ): readonly Exclude<SxProps<Theme>, readonly unknown[]>[] =>
   Array.isArray(sx)

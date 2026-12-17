@@ -82,6 +82,7 @@ export { default as ColorPicker } from './components/ColorPicker/index.js'
 export type { ColorPickerProps } from './components/ColorPicker/index.js'
 export { default as Dialog } from './components/Dialog/index.js'
 export { default as DialogDragHandle } from './components/Dialog/DialogDragHandle.js'
+export { default as DockedDialog } from './components/DockedDialog/index.js'
 export { default as Menu } from './components/Menu/index.js'
 export { default as Popover } from './components/Popover/index.js'
 export { default as StandardDialog } from './components/Dialogs/StandardDialog.js'
@@ -284,6 +285,10 @@ export type {
   ColorListSize
 } from './components/ColorList/index.js'
 export type { DialogProps, DialogSize } from './components/Dialog/index.js'
+export type {
+  DockedDialogProps,
+  DockedDialogSize
+} from './components/DockedDialog/index.js'
 export type { DialogDragHandleProps } from './components/Dialog/DialogDragHandle.js'
 export type { MenuProps } from './components/Menu/index.js'
 export type { PopoverProps } from './components/Popover/index.js'

@@ -93,3 +93,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-12-15, [linagora/twake-ui#309](https://github.com/linagora/twake-ui/pull/309)
 - Why: a service that never says it is ready (app missing, signed out, unreachable) would leave the dialog loading, and a check by the front would duplicate what the stack knows.
 - Scope: `IntentDialog`; the services it frames must call `notifyReadyToUse`.
+
+## 2026-12-17, [Architecture] A dialog can stay docked while the page is used
+
+- Decision: `DockedDialog` is a non-modal dialog docked at the bottom right of the window: no backdrop, no `aria-hidden` on the page, no focus trap, no Escape; only its own close button closes it. It sits under the modals (`zIndex.drawer`), goes full screen on mobile, and takes `size` and `draggable` like `Dialog`. In TwakeSpace it takes only its own box on the overlay.
+- Decided by: Camille Moussu (front-end developer), 2026-12-17, [#307](https://github.com/linagora/twake-ui/pull/307)
+- Why: the composer of Twake Mail, opened from Calendar and Contacts, must stay open while the user keeps working in the app, and the modals of the app must still open over it.
+- Scope: `DockedDialog`.
