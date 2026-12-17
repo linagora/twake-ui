@@ -1,3 +1,15 @@
+# @linagora/twake-mui [23.5.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.4.0...@linagora/twake-mui@23.5.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep a moved dialog inside the window when it resizes ([2f2e6fa](https://github.com/linagora/twake-ui/commit/2f2e6fab43586a9ebb90786454ad206bd2b64990))
+
+
+### Features
+
+* **twake-mui:** Dock a dialog at the bottom right without blocking the page ([4fbb24f](https://github.com/linagora/twake-ui/commit/4fbb24f95a71347ca429dd757121f5fce8b10a6a))
+
 # @linagora/twake-mui [23.4.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.3.0...@linagora/twake-mui@23.4.0) (2026-12-17)
 
 
