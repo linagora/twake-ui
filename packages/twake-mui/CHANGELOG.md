@@ -1,3 +1,10 @@
+# @linagora/twake-mui [23.4.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.3.0...@linagora/twake-mui@23.4.0) (2026-12-17)
+
+
+### Features
+
+* **twake-mui:** Add IntentDialog ([45ea08b](https://github.com/linagora/twake-ui/commit/45ea08b62237d9b033acdaf75a8e0dce5d4d1127))
+
 # @linagora/twake-mui [23.3.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.2...@linagora/twake-mui@23.3.0) (2026-12-16)
 
 
