@@ -5,6 +5,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef
 } from 'react'
@@ -70,6 +71,16 @@ const getBounds = (
     top,
     bottom: Math.max(top, y + innerHeight - rect.bottom)
   }
+}
+
+/** The nearest offset that keeps the whole paper inside the window */
+const getOffsetInside = (paper: HTMLElement, offset: Offset): Offset => {
+  const [x, y] = offset
+  const { left, right, top, bottom } = getBounds(paper, offset)
+  return [
+    Math.min(Math.max(x, left), right),
+    Math.min(Math.max(y, top), bottom)
+  ]
 }
 
 const isOnHandle = (
@@ -147,6 +158,30 @@ const DraggablePaper = React.forwardRef<HTMLDivElement, PaperProps>(
     // screen).
     useLayoutEffect(() => {
       if (offset.current) moveTo(isDraggable ? offset.current : null)
+    }, [isDraggable, moveTo])
+
+    useEffect(() => {
+      const paper = paperRef.current
+      if (!isDraggable || !paper) return
+      const view = paper.ownerDocument.defaultView ?? window
+
+      const keepInside = (): void => {
+        if (!offset.current) return
+        const [x, y] = offset.current
+        const inside = getOffsetInside(paper, offset.current)
+        if (inside[0] !== x || inside[1] !== y) moveTo(inside)
+      }
+
+      // Missing in jsdom
+      const observer = view.ResizeObserver
+        ? new view.ResizeObserver(keepInside)
+        : null
+      observer?.observe(paper)
+      view.addEventListener('resize', keepInside)
+      return (): void => {
+        observer?.disconnect()
+        view.removeEventListener('resize', keepInside)
+      }
     }, [isDraggable, moveTo])
 
     const drag: React.DOMAttributes<HTMLDivElement> = bind()

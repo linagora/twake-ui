@@ -100,3 +100,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Camille Moussu (front-end developer), 2026-12-17, [#307](https://github.com/linagora/twake-ui/pull/307)
 - Why: the composer of Twake Mail, opened from Calendar and Contacts, must stay open while the user keeps working in the app, and the modals of the app must still open over it.
 - Scope: `DockedDialog`.
+
+## 2026-12-17, [UX] A moved dialog stays where it was put
+
+- Decision: when a moved `draggable` dialog grows, shrinks, or the window is resized, it stays where it was put and moves only as far as needed to stay inside the window. It never goes back to the centre or to its initial place.
+- Decided by: Camille Moussu (front-end developer), 2026-12-17, [#310](https://github.com/linagora/twake-ui/pull/310), after testing the event dialogs of Calendar ([linagora/twake-calendar-frontend#2330](https://github.com/linagora/twake-calendar-frontend/pull/2330)): a moved dialog left the window when its form grew.
+- Why: the user chose where the dialog sits; a jump back to the centre would undo that choice.
+- Scope: `Dialog` and every dialog built on it, desktop.
