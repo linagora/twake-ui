@@ -1,3 +1,10 @@
+# @linagora/twake-icons [3.5.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-icons@3.4.1...@linagora/twake-icons@3.5.0) (2026-12-17)
+
+
+### Features
+
+* **twake-icons:** Publish the ESM build as one file per icon ([4c29ae9](https://github.com/linagora/twake-ui/commit/4c29ae9374da6ea6c82333711d4385eca1a365ca))
+
 ## @linagora/twake-icons [3.4.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-icons@3.4.0...@linagora/twake-icons@3.4.1) (2026-12-14)
 
 
