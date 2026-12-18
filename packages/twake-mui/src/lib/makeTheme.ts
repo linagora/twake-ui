@@ -6,7 +6,7 @@ import {
 } from '@mui/material/styles'
 import { deepmerge } from '@mui/utils'
 
-import { makePalette } from './makePalette.js'
+import { makePalette, makeRamp } from './makePalette.js'
 import { makeShadows } from './makeShadows.js'
 import { makeTypography } from './makeTypography.js'
 import { overrides } from './overrides.js'
@@ -63,6 +63,7 @@ export const makeTheme = (
         })
       )
     },
+    ramp: makeRamp(paletteOverrides),
     typography: makeTypography(),
     shadows: makeShadows(mode),
     components: overrides
