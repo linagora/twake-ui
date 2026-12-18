@@ -1,3 +1,10 @@
+## @linagora/twake-mui [23.5.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.5.0...@linagora/twake-mui@23.5.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep the content of a docked dialog inside its corners ([ea3f74b](https://github.com/linagora/twake-ui/commit/ea3f74b5edfda2c2cb33bacccb6f418ecd02ff5c))
+
 # @linagora/twake-mui [23.5.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.4.0...@linagora/twake-mui@23.5.0) (2026-12-17)
 
 
