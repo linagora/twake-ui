@@ -154,6 +154,7 @@ export { NavIcon } from './components/NavIcon/index.js'
 export { default as NavText } from './components/NavText/index.js'
 export { NavDesktopLimiter } from './components/NavDesktopLimiter/index.js'
 export { NavDesktopDropdown } from './components/NavDesktopDropdown/index.js'
+export { default as NotificationPanel } from './components/NotificationPanel/NotificationPanel.js'
 export { default as PasswordField } from './components/PasswordField/index.js'
 export {
   nameToColor,
@@ -408,6 +409,10 @@ export type { NavLinkBaseProps } from './components/NavLink/NavLinkBase.js'
 export type { NavDropdownProps } from './components/NavLink/NavDropdown.js'
 export type { NavIconProps } from './components/NavIcon/index.js'
 export type { NavTextProps } from './components/NavText/index.js'
+export type {
+  NotificationEntry,
+  NotificationPanelProps
+} from './components/NotificationPanel/NotificationPanel.js'
 export type { NavDesktopLimiterProps } from './components/NavDesktopLimiter/index.js'
 export type { EditBadgeProps } from './components/EditBadge/index.js'
 export type { PasswordFieldProps } from './components/PasswordField/index.js'

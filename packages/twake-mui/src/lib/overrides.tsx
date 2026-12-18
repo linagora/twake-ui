@@ -1,5 +1,6 @@
 import { accordionSummaryClasses } from '@mui/material/AccordionSummary'
 import { alertClasses } from '@mui/material/Alert'
+import { badgeClasses } from '@mui/material/Badge'
 import { buttonClasses } from '@mui/material/Button'
 import { touchRippleClasses } from '@mui/material/ButtonBase'
 import { checkboxClasses } from '@mui/material/Checkbox'
@@ -881,6 +882,13 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
       showZero: true
     },
     styleOverrides: {
+      // Puts a dot after the text it badges, on the line of that text
+      root: {
+        '&.dotAfterText': {
+          marginRight: 16,
+          [`& .${badgeClasses.badge}`]: { top: '50%', right: -8 }
+        }
+      },
       badge: ({ theme }) => ({
         // Sizes include the border, so an app setting minWidth gets that width
         boxSizing: 'border-box',
@@ -891,7 +899,9 @@ export const overrides: NonNullable<ThemeOptions['components']> = {
         borderRadius: radius.pill,
         fontSize: theme.typography.pxToRem(10),
         // Every two-digit count fits the circle, longer counts grow into a pill
-        fontVariantNumeric: 'tabular-nums'
+        fontVariantNumeric: 'tabular-nums',
+        // Moves a badge to the corner of a round avatar, clear of its initials
+        '&.avatarCorner': { right: 0, bottom: 0 }
       }),
       dot: {
         height: 12,
