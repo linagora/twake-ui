@@ -43,6 +43,7 @@ const paperSx = (
   pointerEvents: 'auto',
   // Where its absolute children, such as a close button, are placed
   position: 'relative',
+  overflow: 'hidden',
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
