@@ -1,0 +1,8 @@
+{
+  "PersonalizeDialog": {
+    "step": "Шаг %{current} из %{total}",
+    "back": "Назад",
+    "next": "Далее",
+    "done": "Готово"
+  }
+}

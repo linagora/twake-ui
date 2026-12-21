@@ -132,6 +132,7 @@ export { default as NestedSelectBottomSheet } from './components/NestedSelect/Ne
 export { default as NestedSelectResponsive } from './components/NestedSelect/NestedSelectResponsive.js'
 export { default as PointerAlert } from './components/PointerAlert/index.js'
 export { default as OptionCards } from './components/OptionCards/index.js'
+export { default as PersonalizeDialog } from './components/PersonalizeDialog/index.js'
 export { default as AlertProvider } from './providers/AlertProvider/index.js'
 export { useAlert } from './providers/AlertProvider/useAlert.js'
 export { default as ConfirmDialogProvider } from './providers/ConfirmDialogProvider/index.js'
@@ -416,6 +417,10 @@ export type {
   OptionCardsChoice,
   OptionCardsProps
 } from './components/OptionCards/index.js'
+export type {
+  PersonalizeDialogProps,
+  PersonalizeStep
+} from './components/PersonalizeDialog/index.js'
 export type { NavDesktopDropdownProps } from './components/NavDesktopDropdown/index.js'
 export type {
   VirtualizedTableProps,

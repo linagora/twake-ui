@@ -1,0 +1,8 @@
+{
+  "PersonalizeDialog": {
+    "step": "Paso %{current} de %{total}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Listo"
+  }
+}
