@@ -4,6 +4,7 @@ import React, { useId, useState } from 'react'
 
 import { useExtendI18n, useI18n } from 'twake-i18n'
 
+import { useBreakpoints } from '../../hooks/useBreakpoints.js'
 import Button from '../Button/index.js'
 import { Member, MemberRole } from '../MemberRow/types.js'
 import MemberAutocompleteActions from './MemberAutocompleteActions.js'
@@ -80,7 +81,7 @@ export interface MemberAutocompleteProps {
   onChange: (members: Member[]) => void
   /** Called with the new role */
   onRoleChange?: (role: string) => void
-  /** Shows a send button calling it */
+  /** Shows a send button calling it, full width under the field on mobile */
   onSubmit?: () => void
 }
 
@@ -107,6 +108,7 @@ const MemberAutocomplete = ({
 }: MemberAutocompleteProps): React.JSX.Element => {
   useExtendI18n(locales)
   const { t } = useI18n()
+  const { isMobile } = useBreakpoints()
   const inputId = useId()
   const [inputValue, setInputValue] = useState('')
   const [actionsWidth, setActionsWidth] = useState(0)
@@ -155,7 +157,10 @@ const MemberAutocomplete = ({
           {title}
         </Typography>
       )}
-      <Stack direction="row" sx={{ alignItems: 'flex-start' }}>
+      <Stack
+        direction={isMobile ? 'column' : 'row'}
+        sx={{ alignItems: isMobile ? 'stretch' : 'flex-start' }}
+      >
         <Autocomplete<Member, true, true, true>
           sx={makeFieldSx({ actionsWidth, hasMembers: value.length > 0 })}
           id={inputId}
@@ -237,9 +242,15 @@ const MemberAutocomplete = ({
         />
         {isSubmitShown && (
           <Button
-            className="u-ml-1"
-            sx={{ marginTop: '.3125rem' }}
+            className={isMobile ? 'u-mt-half' : 'u-ml-1 u-flex-shrink-0'}
+            sx={isMobile ? undefined : { marginTop: '.3125rem' }}
+            size={isMobile ? 'large' : 'medium'}
+            fullWidth={isMobile}
             disabled={disabled || !hasMembersToSend}
+            // On mobile, leaving the field moves the send button, under it, away from the finger:
+            // the field keeps the focus until the button is released, else the tap would be lost
+            onMouseDown={event => isMobile && event.preventDefault()}
+            onMouseUp={event => isMobile && event.currentTarget.focus()}
             onClick={onSubmit}
           >
             {t('MemberAutocomplete.send')}
