@@ -107,3 +107,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Camille Moussu (front-end developer), 2026-12-17, [#310](https://github.com/linagora/twake-ui/pull/310), after testing the event dialogs of Calendar ([linagora/twake-calendar-frontend#2330](https://github.com/linagora/twake-calendar-frontend/pull/2330)): a moved dialog left the window when its form grew.
 - Why: the user chose where the dialog sits; a jump back to the centre would undo that choice.
 - Scope: `Dialog` and every dialog built on it, desktop.
+
+## 2026-12-21, [UX] One dialog to personalize an app on a first visit
+
+- Decision: `PersonalizeDialog` walks the user through the display choices an app offers, one step at a time: Back and Next between them, Done on the last one, "Step x of y" announced as a status. It opens once the app knows which steps were seen (`seen`, null while unknown) and one of the steps it offers is left, with the steps of that moment; a step id is never reused, so a step added later opens it again for that step alone. On close it gives the app every id seen, the ones before and the steps shown, and the app keeps them where it wants. Escape closes it only with `closeOnEscape`, a click beside it never. The choices of a step are `OptionCards`: each option an outlined card with its radio, its label and a preview (live, or a picture).
+- Decided by: Crash-- (CTO), 2026-12-21, so that Twake Chat and Twake Mail share the dialog Chat opened first. The border of the chosen card (`primary.main`) is proposed in [#314](https://github.com/linagora/twake-ui/pull/314), pending Crash-- (CTO).
+- Why: both apps offer the same kind of first-visit choices; one component keeps their behaviour and accessibility the same.
+- Scope: `PersonalizeDialog`, `OptionCards`; the apps bring the steps, the storage of the steps seen and the flag that turns it on.
