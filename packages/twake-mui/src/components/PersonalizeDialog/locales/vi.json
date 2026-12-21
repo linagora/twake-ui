@@ -1,0 +1,8 @@
+{
+  "PersonalizeDialog": {
+    "step": "Bước %{current}/%{total}",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "done": "Xong"
+  }
+}
