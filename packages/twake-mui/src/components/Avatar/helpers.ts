@@ -49,6 +49,19 @@ export const nameToColor = (name: string = ''): string | undefined => {
   return colors[key]
 }
 
+const segmenter =
+  typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null
+
+const splitCharacters = (text: string): string[] =>
+  segmenter === null
+    ? Array.from(text)
+    : Array.from(segmenter.segment(text), ({ segment }) => segment)
+
+const firstCharacters = (text: string, count: number): string =>
+  splitCharacters(text).slice(0, count).join('').toUpperCase().normalize('NFC')
+
 /**
  * Extract initials from a name (first letter of first name + first letter of last name)
  * If only one name is provided, returns first 2 letters
@@ -59,18 +72,17 @@ export const nameToColor = (name: string = ''): string | undefined => {
  */
 export const getInitials = (name: string, email: string): string => {
   if (!name || name === email) {
-    const emailPart = email.split('@')[0]
-    return emailPart.slice(0, 2).toUpperCase()
+    return firstCharacters(email.split('@')[0], 2)
   }
 
   const parts = name.trim().split(/\s+/)
   if (parts.length === 1) {
-    return parts[0].slice(0, 2).toUpperCase()
+    return firstCharacters(parts[0], 2)
   }
 
   const firstName = parts[0]
   const lastName = parts[parts.length - 1]
-  return (firstName[0] + lastName[0]).toUpperCase()
+  return firstCharacters(firstName, 1) + firstCharacters(lastName, 1)
 }
 
 /**
