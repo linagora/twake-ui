@@ -7,6 +7,7 @@ import {
   PaletteJson,
   BackgroundPalette,
   GreyPalette,
+  PrimaryRamp,
   BorderPalette,
   AvatarPalette,
   ColorListPalette,
@@ -14,6 +15,13 @@ import {
 } from './types.js'
 
 const paletteData: PaletteJson = paletteJson
+
+export const makeRamp = (
+  overrides: Partial<PaletteJson> = {}
+): { primary: PrimaryRamp } => {
+  const { ContrastText, ...primary } = deepmerge(paletteData, overrides).Primary
+  return { primary }
+}
 
 export const makePalette = (
   mode: TwakeColorScheme = 'light',
