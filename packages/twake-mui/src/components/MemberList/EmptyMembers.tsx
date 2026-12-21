@@ -24,9 +24,10 @@ const EmptyMembers = (): React.JSX.Element => {
   return (
     <EmptyMembersRoot
       className={cx(
-        'u-flex u-flex-column u-flex-items-center u-pv-2 u-ph-1 u-bdrs-6',
-        isMobile ? 'u-mh-1' : 'u-mh-2'
+        'u-flex u-flex-column u-flex-items-center u-ph-1 u-bdrs-6',
+        isMobile ? 'u-mh-1' : 'u-mh-2 u-pv-2'
       )}
+      sx={isMobile ? { py: '4.5rem' } : undefined}
     >
       <EmptyMembersIllustration width={59} height={37} />
       <Typography variant="body2" className="u-mt-half">
