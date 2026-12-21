@@ -242,7 +242,7 @@ const MemberAutocomplete = ({
         />
         {isSubmitShown && (
           <Button
-            className={isMobile ? 'u-mt-half' : 'u-ml-1'}
+            className={isMobile ? 'u-mt-half' : 'u-ml-1 u-flex-shrink-0'}
             sx={isMobile ? undefined : { marginTop: '.3125rem' }}
             size={isMobile ? 'large' : 'medium'}
             fullWidth={isMobile}
