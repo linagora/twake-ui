@@ -1,0 +1,23 @@
+{
+  "NotificationPanel": {
+    "title": "Thông báo",
+    "filter": "Lọc",
+    "more": "Tùy chọn khác",
+    "close": "Đóng",
+    "today": "Hôm nay",
+    "thisWeek": "Tuần này",
+    "earlier": "Trước đó",
+    "now": "Vừa xong",
+    "yesterday": "Hôm qua"
+  },
+  "NotificationItem": {
+    "unread": "Chưa đọc",
+    "markAsRead": "Đánh dấu đã đọc",
+    "markAsUnread": "Đánh dấu chưa đọc",
+    "archive": "Lưu trữ",
+    "done": "Xong",
+    "refused": "Hành động bị từ chối",
+    "failed": "Hành động thất bại",
+    "open": "Mở"
+  }
+}
