@@ -23,10 +23,14 @@ export type NavProps = Omit<
   'disableMobileView'
 >
 
-export const Nav = (props: NavProps): React.ReactElement => {
+export const Nav = ({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  ...props
+}: NavProps): React.ReactElement => {
   const disableMobileView = useContext(SidebarContext)
   return (
-    <nav>
+    <nav aria-label={ariaLabel} aria-labelledby={ariaLabelledby}>
       <NavRoot {...props} disableMobileView={disableMobileView} />
     </nav>
   )
