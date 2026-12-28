@@ -38,17 +38,21 @@ const sleep = (ms: number): Promise<void> =>
   new Promise(resolve => setTimeout(resolve, ms))
 
 /**
- * Widths of the button on each frame while it unfolds after a scroll. Under
- * load, two turns of the wheel can be 100 ms or more apart, the unfold delay:
- * the button reads as a square before React applies the last fold, and the
- * next frame shows the end of the unfolding. So the frames are recorded from
- * the first square one, again if a later scroll folds the button
+ * Time in ms before the Fab unfolds while it is measured. Under load, a turn of
+ * the wheel or a frame can take 100 ms: the button then started to unfold
+ * between two turns, or was never a square on a frame of the test
+ */
+const MEASURED_DELAY = 1000
+
+/**
+ * Widths of the button on each frame while it unfolds after a scroll, from the
+ * first square one, again if a later scroll folds the button
  */
 const widthsAfterScroll = async (): Promise<{
   folded: number
   frames: number[]
 }> => {
-  render(<List />)
+  render(<List delay={MEASURED_DELAY} />)
   const button = screen.getByRole('button', { name: 'Create' })
 
   // Turns of the wheel until the button is a square
@@ -71,7 +75,7 @@ const widthsAfterScroll = async (): Promise<{
   }
   list.addEventListener('scroll', restart)
   const timeout = performance.now() + 5000
-  while (start === null || performance.now() < start + DELAY + 600) {
+  while (start === null || performance.now() < start + MEASURED_DELAY + 600) {
     expect(performance.now()).toBeLessThan(timeout)
     await new Promise(requestAnimationFrame)
     if (start === null && isSquare()) start = performance.now()
