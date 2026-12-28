@@ -12,6 +12,12 @@ import {
   Plus
 } from '@linagora/twake-icons'
 
+import {
+  EventsSettings,
+  ManageEventsDialog,
+  Placeholder,
+  suggestions
+} from '../../stories/ManageEventsDialog.js'
 import WidgetBoard from '../WidgetBoard/index.js'
 import Widget, {
   WidgetManageOption,
@@ -79,25 +85,6 @@ const meta: Meta<typeof Widget> = {
 }
 
 export default meta
-
-const Placeholder = (): React.ReactElement => (
-  <Box
-    sx={{
-      flex: '1 0 200px',
-      borderRadius: '12px',
-      backgroundColor: 'background.paper',
-      display: 'grid',
-      placeItems: 'center'
-    }}
-  >
-    Any content
-  </Box>
-)
-
-const filters = [
-  { id: 'michele', label: 'Michele Dupont' },
-  { id: 'launch', label: 'Product launch' }
-]
 type Story = StoryObj<typeof Widget>
 
 type ManagedWidgetProps = WidgetProps & {
@@ -105,44 +92,77 @@ type ManagedWidgetProps = WidgetProps & {
   initialSize: WidgetSize
 }
 
-// What an app does: it keeps the size and chooses the options
+// What an app does: it opens the manage dialog when the widget asks for it, and
+// saves the settings
 const ManagedWidget = ({
   initialTitle,
   initialSize,
   ...props
 }: ManagedWidgetProps): React.ReactElement => {
+  const [settings, setSettings] = useState<EventsSettings>({
+    name: initialTitle,
+    filters: []
+  })
   const [size, setSize] = useState(initialSize)
+  const [managing, setManaging] = useState(false)
   const [aiInsights, setAiInsights] = useState(true)
 
   return (
-    <Widget
-      {...props}
-      title={initialTitle}
-      size={size}
-      onSizeChange={newSize => {
-        setSize(newSize)
-        props.onSizeChange?.(newSize)
-      }}
-      options={
-        <>
-          <WidgetMoveOption />
-          <WidgetManageOption onClick={action('manage')} />
-          <WidgetOption
-            icon={<Icon icon={aiInsights ? BellOff : Bell} size={16} />}
-            onClick={() => {
-              setAiInsights(!aiInsights)
-              action('aiInsightsChange')(!aiInsights)
-            }}
-          >
-            {aiInsights ? 'Turn off AI insights' : 'Turn on AI insights'}
-          </WidgetOption>
-          <Divider />
-          <WidgetRemoveOption />
-        </>
-      }
-    >
-      <Placeholder />
-    </Widget>
+    <>
+      <Widget
+        {...props}
+        title={settings.name}
+        filters={settings.filters}
+        size={size}
+        onSizeChange={newSize => {
+          setSize(newSize)
+          props.onSizeChange?.(newSize)
+        }}
+        options={
+          <>
+            <WidgetMoveOption />
+            <WidgetManageOption
+              onClick={() => {
+                setManaging(true)
+                action('manage')()
+              }}
+            />
+            <WidgetOption
+              icon={<Icon icon={aiInsights ? BellOff : Bell} size={16} />}
+              onClick={() => {
+                setAiInsights(!aiInsights)
+                action('aiInsightsChange')(!aiInsights)
+              }}
+            >
+              {aiInsights ? 'Turn off AI insights' : 'Turn on AI insights'}
+            </WidgetOption>
+            <Divider />
+            <WidgetRemoveOption />
+          </>
+        }
+      >
+        <Placeholder />
+      </Widget>
+      {managing && (
+        <ManageEventsDialog
+          settings={settings}
+          widget={{ icon: props.icon, badge: props.badge, size }}
+          onClose={() => {
+            setManaging(false)
+            action('WidgetManageDialog close')()
+          }}
+          onSave={({ name, filters }) => {
+            setSettings({ name, filters })
+            setManaging(false)
+            // Without the icons, that are React elements
+            action('WidgetManageDialog save')({
+              name,
+              filters: filters.map(({ id, label }) => ({ id, label }))
+            })
+          }}
+        />
+      )}
+    </>
   )
 }
 
@@ -347,7 +367,7 @@ export const Screenshot: Story = {
       <Widget {...args} onRemove={() => undefined}>
         <Placeholder />
       </Widget>
-      <Widget {...args} filters={filters}>
+      <Widget {...args} filters={suggestions.slice(0, 2)}>
         <Placeholder />
       </Widget>
       <Widget {...args} moving onRemove={() => undefined}>

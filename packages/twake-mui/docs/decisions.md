@@ -128,3 +128,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: the request, 2026-12-28, for a menu without default options, with the common ones exported and a wrapper for the custom ones; agent (session of the component) for the props, to be confirmed.
 - Why: the options change from an app to another, and so does their order.
 - Scope: `Widget`, `WidgetOption` and the options built on it.
+
+## 2026-12-28, [Architecture] The manage dialog of a widget is only a frame
+
+- Decision: `WidgetManageDialog` is not tied to `Widget`: the app renders it. It draws the title, the buttons, the form and the preview. The app passes its fields as `children` and a `Widget` as `preview`, and keeps the settings being edited in one state that both read; the dialog knows nothing of the settings.
+- Decided by: the requests, 2026-12-28, for a manage dialog that is not tied to the widget, with the fields left to the app; agent (session of the component) for the props, to be confirmed.
+- Why: an app may manage a widget its own way, with more or fewer fields than the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf). A state shared through React needs no contract between the fields and the preview.
+- Scope: `WidgetManageDialog`.

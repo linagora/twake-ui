@@ -174,6 +174,7 @@ export {
   WidgetRemoveOption
 } from './components/Widget/index.js'
 export { default as WidgetBoard } from './components/WidgetBoard/index.js'
+export { default as WidgetManageDialog } from './components/WidgetManageDialog/index.js'
 export { VirtuosoMockContext } from 'react-virtuoso'
 export { useBreakpoints } from './hooks/useBreakpoints.js'
 export { useApplyColorScheme } from './hooks/useApplyColorScheme.js'
@@ -436,4 +437,5 @@ export type {
   WidgetSpan
 } from './components/Widget/index.js'
 export type { WidgetBoardProps } from './components/WidgetBoard/index.js'
+export type { WidgetManageDialogProps } from './components/WidgetManageDialog/index.js'
 export type { Breakpoints } from './hooks/useBreakpoints.js'
