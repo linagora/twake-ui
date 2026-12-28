@@ -166,6 +166,7 @@ export { default as AccordionExpandIcon } from './components/AccordionExpandIcon
 export { default as VirtualizedTable } from './components/VirtualizedTable/index.js'
 export { virtuosoComponents as virtualizedTableComponents } from './components/VirtualizedTable/virtuosoComponents.js'
 export { default as VirtualizedGridList } from './components/VirtualizedGridList/index.js'
+export { default as Widget } from './components/Widget/index.js'
 export { VirtuosoMockContext } from 'react-virtuoso'
 export { useBreakpoints } from './hooks/useBreakpoints.js'
 export { useApplyColorScheme } from './hooks/useApplyColorScheme.js'
@@ -419,4 +420,11 @@ export type {
   VirtualizedTableContext
 } from './components/VirtualizedTable/index.js'
 export type { VirtualizedGridListProps } from './components/VirtualizedGridList/index.js'
+export type {
+  WidgetFilter,
+  WidgetGrid,
+  WidgetProps,
+  WidgetSize,
+  WidgetSpan
+} from './components/Widget/index.js'
 export type { Breakpoints } from './hooks/useBreakpoints.js'

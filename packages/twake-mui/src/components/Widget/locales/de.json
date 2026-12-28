@@ -1,0 +1,12 @@
+{
+  "Widget": {
+    "remove": "Entfernen",
+    "confirm": {
+      "title": "Dieses Widget entfernen?",
+      "content": "Dieses Widget wird von Ihrer Startseite entfernt.",
+      "cancel": "Abbrechen",
+      "remove": "Entfernen"
+    },
+    "filteredBy": "Zeigt nur: %{filters}"
+  }
+}

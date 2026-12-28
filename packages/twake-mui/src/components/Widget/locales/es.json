@@ -1,0 +1,12 @@
+{
+  "Widget": {
+    "remove": "Quitar",
+    "confirm": {
+      "title": "¿Quitar este widget?",
+      "content": "Este widget se quitará de su página de inicio.",
+      "cancel": "Cancelar",
+      "remove": "Quitar"
+    },
+    "filteredBy": "Solo se muestra: %{filters}"
+  }
+}

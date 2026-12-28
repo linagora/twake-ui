@@ -107,3 +107,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Camille Moussu (front-end developer), 2026-12-17, [#310](https://github.com/linagora/twake-ui/pull/310), after testing the event dialogs of Calendar ([linagora/twake-calendar-frontend#2330](https://github.com/linagora/twake-calendar-frontend/pull/2330)): a moved dialog left the window when its form grew.
 - Why: the user chose where the dialog sits; a jump back to the centre would undo that choice.
 - Scope: `Dialog` and every dialog built on it, desktop.
+
+## 2026-12-28, [Architecture] Widget is a container, the app owns its content
+
+- Decision: `Widget` draws the header, the move mode and the confirmation of a removal; its content comes from the app, and so does the `action` of the header, a button that opens the app in a new tab or anything else. Dragging its corner in move mode resizes it step by step on a `grid` (columns of 247px, gaps of 19px and rows of 24px by default). It has 4 sizes, 1 to 4 columns, from `minSpan`; its height goes from the one of its content, measured at the new width, to `maxHeight`. The height of a size is set as a `min-height`, so that a widget whose content grows does too; a content that should scroll says from which height. `moving` and `size` can be controlled.
+- Decided by: the requests for the component, 2026-12-28, for the confirmation and a resize that behave as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf), a customizable button in the header, 4 sizes, and a smallest height that comes from the content; agent (session of the component) for the props, to be confirmed.
+- Why: the settings, the data and the filters belong to the app. A widget cut below its content would hide a part of it.
+- Scope: `Widget`.
