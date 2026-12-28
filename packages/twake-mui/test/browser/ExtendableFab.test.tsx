@@ -38,9 +38,11 @@ const sleep = (ms: number): Promise<void> =>
   new Promise(resolve => setTimeout(resolve, ms))
 
 /**
- * Widths of the button on each frame while it unfolds after a scroll, from
- * the first frame it is a square after the last scroll event: the list goes on
- * scrolling a little after the wheel stops, which folds the button again
+ * Widths of the button on each frame while it unfolds after a scroll. Under
+ * load, two turns of the wheel can be 100 ms or more apart, the unfold delay:
+ * the button reads as a square before React applies the last fold, and the
+ * next frame shows the end of the unfolding. So the frames are recorded from
+ * the first square one, again if a later scroll folds the button
  */
 const widthsAfterScroll = async (): Promise<{
   folded: number
