@@ -1,25 +1,31 @@
-import { Button } from '@mui/material'
+import { Button, IconButton } from '@mui/material'
 import type { SxProps, Theme } from '@mui/material/styles'
 import { useForkRef } from '@mui/material/utils'
 import cx from 'classnames'
 import React, {
+  Children,
+  Fragment,
   HTMLAttributes,
   ReactNode,
+  cloneElement,
   forwardRef,
   useCallback,
   useContext,
+  isValidElement,
   useEffect,
   useId,
   useRef,
   useState
 } from 'react'
 
-import { Dash, Icon, ResizeCorner } from '@linagora/twake-icons'
+import { Dash, Dots, Icon, ResizeCorner } from '@linagora/twake-icons'
 import { useExtendI18n, useI18n } from 'twake-i18n'
 
 import ConfirmDialog from '../Dialogs/ConfirmDialog.js'
+import Menu from '../Menu/index.js'
 import { WidgetBoardContext } from '../WidgetBoard/context.js'
 import WidgetHeader from './WidgetHeader.js'
+import { WidgetMenuContext } from './WidgetOption.js'
 import { locales } from './locales/index.js'
 import { MAX_SPAN, getWidth } from './resize.js'
 import {
@@ -43,20 +49,29 @@ export interface WidgetProps
   /** Small counter displayed after the title */
   badge?: ReactNode
   /**
-   * Shown at the end of the header, an `IconButton` that opens the app for
+   * Shown before the "more" button, an `IconButton` that opens the app for
    * instance. The widget only sizes the icon buttons
    */
   action?: ReactNode
   /**
-   * Move mode: the widget is resized and, on a `WidgetBoard`, dragged. The one
-   * of its board by default
+   * Move mode: the widget is resized and, on a `WidgetBoard`, dragged. Leave
+   * undefined to let the widget, or its board, handle it by itself
    */
   moving?: boolean
-  /** Called when move mode is left (Escape, click outside) */
+  /** Called when move mode is entered (menu) or left (Escape, click outside) */
   onMovingChange?: (moving: boolean) => void
+  /**
+   * Options of the "more" menu, that is hidden without them: the ones of the
+   * library (`WidgetMoveOption`, `WidgetManageOption`, `WidgetRemoveOption`),
+   * custom ones (`WidgetOption`) and dividers
+   */
+  options?: ReactNode
   /** Filters of the widget, shown in its header */
   filters?: WidgetFilter[]
-  /** Called once the removal is confirmed. Shows a remove button in move mode */
+  /**
+   * Called once the removal is confirmed. Shows a remove button in move mode, and
+   * is needed by `WidgetRemoveOption`
+   */
   onRemove?: () => void
   /**
    * Content of the widget, laid out in a column. Its height is the smallest one
@@ -67,7 +82,19 @@ export interface WidgetProps
   sx?: SxProps<Theme>
 }
 
-/** Container of a home widget: header, move mode and resize. The app owns the content, and a `WidgetBoard` places the widgets */
+/** Options of a menu, that takes no fragment */
+const flatten = (node: ReactNode): ReactNode[] =>
+  Children.toArray(node).flatMap(child =>
+    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? flatten(child.props.children).map((option, index) =>
+          isValidElement(option)
+            ? cloneElement(option, { key: `${child.key}${index}` })
+            : option
+        )
+      : [child]
+  )
+
+/** Container of a home widget: header, menu, move mode and resize. The app owns the content, and a `WidgetBoard` places the widgets */
 const Widget = forwardRef<HTMLElement, WidgetProps>(
   (
     {
@@ -84,6 +111,7 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
       grid: gridProp,
       onSizeChange,
       onResizeEnd,
+      options,
       filters = [],
       onRemove,
       className,
@@ -96,7 +124,9 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
     useExtendI18n(locales)
     const { t } = useI18n()
     const id = useId()
+    const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
     const [confirmOpen, setConfirmOpen] = useState(false)
+    const [movingState, setMovingState] = useState(false)
     const innerRef = useRef<HTMLDivElement>(null)
     const rootRef = useRef<HTMLElement>(null)
     const handleRef = useForkRef(ref, rootRef)
@@ -124,9 +154,16 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
       // Not `height`: a widget is never shorter than its content
       minHeight: size.height
     }
-    const moving = movingProp ?? board?.moving ?? false
+    const moving = movingProp ?? board?.moving ?? movingState
+
+    const setMoving = (value: boolean): void => {
+      setMovingState(value)
+      board?.setMoving(value)
+      onMovingChange?.(value)
+    }
 
     const leave = useCallback(() => {
+      setMovingState(false)
       onMovingChange?.(false)
     }, [onMovingChange])
     // A board leaves move mode for all its widgets
@@ -141,6 +178,15 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
     useEffect(() => {
       innerRef.current?.toggleAttribute('inert', moving)
     }, [moving])
+
+    const closeMenu = (): void => setMenuAnchor(null)
+
+    const menuItems = flatten(options)
+    const menu = {
+      close: closeMenu,
+      startMoving: (): void => setMoving(true),
+      remove: onRemove && ((): void => setConfirmOpen(true))
+    }
 
     const handleConfirmRemove = (): void => {
       setConfirmOpen(false)
@@ -168,8 +214,27 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
               badge={badge}
               filters={filters}
             >
-              {action && (
-                <Actions className="TwakeWidget-actions">{action}</Actions>
+              {(action || menuItems.length > 0) && (
+                <Actions className="TwakeWidget-actions">
+                  {action}
+                  {menuItems.length > 0 && (
+                    <IconButton
+                      id={`${id}-more`}
+                      aria-label={t('Widget.more')}
+                      aria-haspopup="menu"
+                      aria-expanded={!!menuAnchor}
+                      aria-controls={menuAnchor ? `${id}-menu` : undefined}
+                      onClick={event => setMenuAnchor(event.currentTarget)}
+                      sx={
+                        menuAnchor
+                          ? { backgroundColor: 'action.focus' }
+                          : undefined
+                      }
+                    >
+                      <Icon icon={Dots} size={16} />
+                    </IconButton>
+                  )}
+                </Actions>
               )}
             </WidgetHeader>
             <Content>{children}</Content>
@@ -190,6 +255,23 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
             </ResizeHandle>
           )}
         </Root>
+
+        <WidgetMenuContext.Provider value={menu}>
+          <Menu
+            id={`${id}-menu`}
+            anchorEl={menuAnchor}
+            open={!!menuAnchor}
+            onClose={closeMenu}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            slotProps={{
+              paper: { sx: { minWidth: 225, marginTop: '4px' } },
+              list: { 'aria-labelledby': `${id}-more` }
+            }}
+          >
+            {menuItems}
+          </Menu>
+        </WidgetMenuContext.Provider>
 
         <ConfirmDialog
           open={confirmOpen}
@@ -218,6 +300,13 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
 
 Widget.displayName = 'Widget'
 
+export {
+  WidgetManageOption,
+  WidgetMoveOption,
+  WidgetOption,
+  WidgetRemoveOption
+} from './WidgetOption.js'
+export type { WidgetOptionProps } from './WidgetOption.js'
 export type {
   WidgetFilter,
   WidgetGrid,

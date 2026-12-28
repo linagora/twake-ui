@@ -31,7 +31,7 @@ export interface WidgetBoardProps extends Omit<
   renderWidget: (id: string) => ReactNode
   /** Move mode of all the widgets. Leave undefined to let the board handle it */
   moving?: boolean
-  /** Called when move mode is left (Escape, press outside) */
+  /** Called when move mode is entered (`WidgetMoveOption`) or left (Escape, press outside) */
   onMovingChange?: (moving: boolean) => void
   /** Columns and rows of the board and of the resize of its widgets */
   grid?: Partial<WidgetGrid>

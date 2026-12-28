@@ -12,7 +12,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { I18n } from 'twake-i18n'
 
-import Widget, { WidgetProps } from './index.js'
+import Widget, {
+  WidgetManageOption,
+  WidgetMoveOption,
+  WidgetOption,
+  WidgetProps,
+  WidgetRemoveOption
+} from './index.js'
 import { theme } from '../../lib/theme.js'
 
 afterEach(cleanup)
@@ -32,48 +38,117 @@ const Providers = ({
 const setup = (props: Partial<WidgetProps> = {}): void => {
   render(
     <Providers>
-      <Widget title="Events" {...props}>
+      <Widget
+        title="Events"
+        options={[
+          <WidgetMoveOption key="move" />,
+          <WidgetRemoveOption key="remove" />
+        ]}
+        {...props}
+      >
         content
       </Widget>
     </Providers>
   )
 }
 
+const select = (name: string): void => {
+  fireEvent.click(screen.getAllByRole('button', { name: 'More' })[0])
+  fireEvent.click(screen.getByRole('menuitem', { name }))
+}
+
 const isMoving = (text = 'content'): boolean =>
   screen.getByText(text).closest('[inert]') !== null
 
 describe('Widget', () => {
-  it('shows the action of the app', () => {
+  it('shows the action of the app before the menu', () => {
     const onClick = vi.fn()
     setup({ action: <button onClick={onClick}>Refresh</button> })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
+    const buttons = screen.getAllByRole('button')
+    expect(buttons.map(b => b.textContent || b.ariaLabel)).toEqual([
+      'Refresh',
+      'More'
+    ])
+    fireEvent.click(buttons[0])
     expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it('has no menu without options', () => {
+    setup({ options: undefined })
+
+    expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
+  })
+
+  it('shows the options of the app, in their order', () => {
+    const onManage = vi.fn()
+    const onRefresh = vi.fn()
+    setup({
+      options: (
+        <>
+          <WidgetOption onClick={onRefresh}>Refresh</WidgetOption>
+          <>
+            <WidgetManageOption onClick={onManage} />
+            <WidgetMoveOption>Move or resize</WidgetMoveOption>
+          </>
+          {/* Hidden, as the widget has no `onRemove` */}
+          <WidgetRemoveOption />
+        </>
+      )
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    const items = screen.getAllByRole('menuitem')
+    expect(items.map(item => item.textContent)).toEqual([
+      'Refresh',
+      'Manage',
+      'Move or resize'
+    ])
+    expect(document.activeElement).toBe(items[0])
+    fireEvent.click(items[0])
+    expect(onRefresh).toHaveBeenCalledOnce()
+
+    select('Manage')
+    expect(onManage).toHaveBeenCalledOnce()
+  })
+
+  it('closes the menu when an option is chosen', async () => {
+    setup({ options: <WidgetOption>Refresh</WidgetOption> })
+
+    select('Refresh')
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   })
 
   it('leaves move mode on Escape and on a press outside', () => {
     const onMovingChange = vi.fn()
-    setup({ moving: true, onMovingChange })
+    setup({ onMovingChange })
 
+    select('Move')
     expect(isMoving()).toBe(true)
     fireEvent.keyDown(document.body, { key: 'Escape' })
-    fireEvent.pointerDown(screen.getByText('Events'))
-    expect(onMovingChange.mock.calls).toEqual([[false]])
+    expect(isMoving()).toBe(false)
 
+    select('Move')
     fireEvent.pointerDown(document.body)
-    expect(onMovingChange.mock.calls).toEqual([[false], [false]])
+    expect(isMoving()).toBe(false)
+    expect(onMovingChange.mock.calls).toEqual([
+      [true],
+      [false],
+      [true],
+      [false]
+    ])
   })
 
   it('removes only once confirmed', async () => {
     const onRemove = vi.fn()
-    setup({ moving: true, onRemove })
+    setup({ onRemove })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
+    select('Remove')
     fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(onRemove).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
+    select('Remove')
     await screen.findByRole('dialog')
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
     expect(onRemove).toHaveBeenCalledOnce()

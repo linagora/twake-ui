@@ -121,3 +121,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: the request, 2026-12-28, for a move mode that moves and resizes as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf); agent (session of the component) for the props, to be confirmed.
 - Why: a widget cannot be moved without moving the others, so this belongs to a board.
 - Scope: `WidgetBoard`, `Widget`.
+
+## 2026-12-28, [Architecture] The menu of a widget has no option of its own
+
+- Decision: the app passes all the options of the menu as `options`, taking `WidgetMoveOption`, `WidgetManageOption` and `WidgetRemoveOption` from the library and wrapping the others in `WidgetOption`; they reach the widget through a context, and there is no menu without them. "Manage" only calls its `onClick`.
+- Decided by: the request, 2026-12-28, for a menu without default options, with the common ones exported and a wrapper for the custom ones; agent (session of the component) for the props, to be confirmed.
+- Why: the options change from an app to another, and so does their order.
+- Scope: `Widget`, `WidgetOption` and the options built on it.

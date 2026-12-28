@@ -1,5 +1,8 @@
 {
   "Widget": {
+    "more": "More",
+    "move": "Move",
+    "manage": "Manage",
     "remove": "Remove",
     "confirm": {
       "title": "Remove this widget?",

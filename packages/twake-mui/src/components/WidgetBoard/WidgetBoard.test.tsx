@@ -8,32 +8,26 @@ import { I18n } from 'twake-i18n'
 
 import WidgetBoard from './index.js'
 import { theme } from '../../lib/theme.js'
-import Widget from '../Widget/index.js'
+import Widget, { WidgetMoveOption } from '../Widget/index.js'
 
 const onOrderChange = vi.fn()
 
 const Board = (): React.ReactElement => {
   const [order, setOrder] = useState(['a', 'b', 'c'])
-  const [moving, setMoving] = useState(false)
 
   return (
-    <>
-      <button onClick={() => setMoving(true)}>Move</button>
-      <WidgetBoard
-        order={order}
-        moving={moving}
-        onMovingChange={setMoving}
-        onOrderChange={newOrder => {
-          setOrder(newOrder)
-          onOrderChange(newOrder)
-        }}
-        renderWidget={id => (
-          <Widget title={id} onRemove={vi.fn()}>
-            {`content ${id}`}
-          </Widget>
-        )}
-      />
-    </>
+    <WidgetBoard
+      order={order}
+      onOrderChange={newOrder => {
+        setOrder(newOrder)
+        onOrderChange(newOrder)
+      }}
+      renderWidget={id => (
+        <Widget title={id} options={<WidgetMoveOption />} onRemove={vi.fn()}>
+          {`content ${id}`}
+        </Widget>
+      )}
+    />
   )
 }
 
@@ -44,7 +38,8 @@ const isMoving = (id: string): boolean =>
   screen.getByText(`content ${id}`).closest('[inert]') !== null
 
 const enterMoveMode = (): void => {
-  fireEvent.click(screen.getByRole('button', { name: 'Move' }))
+  fireEvent.click(screen.getAllByRole('button', { name: 'More' })[0])
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Move' }))
 }
 
 const press = (id: string, x: number, y: number): void => {

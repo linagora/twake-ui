@@ -1,5 +1,8 @@
 {
   "Widget": {
+    "more": "Thêm",
+    "move": "Di chuyển",
+    "manage": "Quản lý",
     "remove": "Gỡ bỏ",
     "confirm": {
       "title": "Gỡ bỏ widget này?",

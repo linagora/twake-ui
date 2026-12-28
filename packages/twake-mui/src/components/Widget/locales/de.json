@@ -1,5 +1,8 @@
 {
   "Widget": {
+    "more": "Mehr",
+    "move": "Verschieben",
+    "manage": "Verwalten",
     "remove": "Entfernen",
     "confirm": {
       "title": "Dieses Widget entfernen?",

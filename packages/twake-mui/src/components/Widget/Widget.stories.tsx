@@ -1,12 +1,26 @@
-import { Box, Button, IconButton } from '@mui/material'
+import { Box, Button, Divider, IconButton } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import React, { useState } from 'react'
 import { action } from 'storybook/actions'
 
-import { CalendarApp, Icon, Openwith, Plus } from '@linagora/twake-icons'
+import {
+  Bell,
+  BellOff,
+  CalendarApp,
+  Icon,
+  Openwith,
+  Plus
+} from '@linagora/twake-icons'
 
 import WidgetBoard from '../WidgetBoard/index.js'
-import Widget, { WidgetProps, WidgetSize } from './index.js'
+import Widget, {
+  WidgetManageOption,
+  WidgetMoveOption,
+  WidgetOption,
+  WidgetProps,
+  WidgetRemoveOption,
+  WidgetSize
+} from './index.js'
 
 const openButton = (
   <IconButton
@@ -30,6 +44,7 @@ const meta: Meta<typeof Widget> = {
     action: { control: false },
     icon: { control: false },
     moving: { control: 'boolean' },
+    options: { control: false },
     onMovingChange: { action: 'movingChange' },
     onSizeChange: { action: 'sizeChange' },
     onResizeEnd: { action: 'resizeEnd' },
@@ -39,6 +54,14 @@ const meta: Meta<typeof Widget> = {
     title: 'Upcoming events',
     badge: 4,
     action: openButton,
+    options: (
+      <>
+        <WidgetMoveOption />
+        <WidgetManageOption onClick={action('manage')} />
+        <Divider />
+        <WidgetRemoveOption />
+      </>
+    ),
     icon: <Icon icon={CalendarApp} size={18} />
   },
   decorators: [
@@ -82,13 +105,14 @@ type ManagedWidgetProps = WidgetProps & {
   initialSize: WidgetSize
 }
 
-// What an app does: it keeps the size
+// What an app does: it keeps the size and chooses the options
 const ManagedWidget = ({
   initialTitle,
   initialSize,
   ...props
 }: ManagedWidgetProps): React.ReactElement => {
   const [size, setSize] = useState(initialSize)
+  const [aiInsights, setAiInsights] = useState(true)
 
   return (
     <Widget
@@ -99,10 +123,57 @@ const ManagedWidget = ({
         setSize(newSize)
         props.onSizeChange?.(newSize)
       }}
+      options={
+        <>
+          <WidgetMoveOption />
+          <WidgetManageOption onClick={action('manage')} />
+          <WidgetOption
+            icon={<Icon icon={aiInsights ? BellOff : Bell} size={16} />}
+            onClick={() => {
+              setAiInsights(!aiInsights)
+              action('aiInsightsChange')(!aiInsights)
+            }}
+          >
+            {aiInsights ? 'Turn off AI insights' : 'Turn on AI insights'}
+          </WidgetOption>
+          <Divider />
+          <WidgetRemoveOption />
+        </>
+      }
     >
       <Placeholder />
     </Widget>
   )
+}
+
+const DefaultComponent = (props: WidgetProps): React.ReactElement => {
+  const [removed, setRemoved] = useState(false)
+
+  if (removed) {
+    return <Button onClick={() => setRemoved(false)}>Restore widget</Button>
+  }
+
+  return (
+    <WidgetBoard
+      order={['events']}
+      onOrderChange={action('orderChange')}
+      renderWidget={() => (
+        <ManagedWidget
+          {...props}
+          initialTitle="Upcoming events"
+          initialSize={{ span: 2, height: 276 }}
+          onRemove={() => {
+            setRemoved(true)
+            props.onRemove?.()
+          }}
+        />
+      )}
+    />
+  )
+}
+
+export const Default: Story = {
+  render: args => <DefaultComponent {...args} />
 }
 
 const boardWidgets: Record<string, { title: string; size: WidgetSize }> = {
@@ -113,44 +184,30 @@ const boardWidgets: Record<string, { title: string; size: WidgetSize }> = {
   drive: { title: 'Drive', size: { span: 1, height: 276 } }
 }
 
-// In move mode: drag the widgets to reorder them, their corner to resize
+// "Move" on any widget: drag the widgets to reorder them, their corner to resize
 const BoardComponent = (props: WidgetProps): React.ReactElement => {
   const [order, setOrder] = useState(Object.keys(boardWidgets))
-  const [moving, setMoving] = useState(false)
 
   return (
-    <>
-      <Button
-        variant="contained"
-        sx={{ marginBottom: 3 }}
-        onClick={() => setMoving(true)}
-      >
-        Move the widgets
-      </Button>
-      <WidgetBoard
-        order={order}
-        moving={moving}
-        onOrderChange={newOrder => {
-          setOrder(newOrder)
-          action('orderChange')(newOrder)
-        }}
-        onMovingChange={value => {
-          setMoving(value)
-          action('movingChange')(value)
-        }}
-        renderWidget={id => (
-          <ManagedWidget
-            {...props}
-            initialTitle={boardWidgets[id].title}
-            initialSize={boardWidgets[id].size}
-            onRemove={() => {
-              setOrder(prev => prev.filter(other => other !== id))
-              props.onRemove?.()
-            }}
-          />
-        )}
-      />
-    </>
+    <WidgetBoard
+      order={order}
+      onOrderChange={newOrder => {
+        setOrder(newOrder)
+        action('orderChange')(newOrder)
+      }}
+      onMovingChange={action('movingChange')}
+      renderWidget={id => (
+        <ManagedWidget
+          {...props}
+          initialTitle={boardWidgets[id].title}
+          initialSize={boardWidgets[id].size}
+          onRemove={() => {
+            setOrder(prev => prev.filter(other => other !== id))
+            props.onRemove?.()
+          }}
+        />
+      )}
+    />
   )
 }
 
@@ -213,7 +270,7 @@ export const ContentHeight: Story = {
   render: args => <ContentHeightComponent {...args} />
 }
 
-// The button of the header is any element of the app
+// The button before the menu is any element of the app
 export const CustomAction: Story = {
   tags: ['argos'],
   render: args => (
@@ -239,6 +296,44 @@ export const CustomAction: Story = {
         <Placeholder />
       </Widget>
       <Widget {...args} action={undefined}>
+        <Placeholder />
+      </Widget>
+    </Box>
+  )
+}
+
+// The app chooses the options of the menu, and there is no menu without them
+export const CustomOptions: Story = {
+  render: args => (
+    <Box sx={{ display: 'grid', gap: 5, maxWidth: 513 }}>
+      <Widget
+        {...args}
+        title="Custom options only"
+        options={
+          <>
+            <WidgetOption
+              icon={<Icon icon={Plus} size={16} />}
+              onClick={action('new')}
+            >
+              New event
+            </WidgetOption>
+            <WidgetOption disabled>Not available</WidgetOption>
+            <WidgetOption destructive onClick={action('clear')}>
+              Clear the history
+            </WidgetOption>
+          </>
+        }
+      >
+        <Placeholder />
+      </Widget>
+      <Widget
+        {...args}
+        title="Library option with its own label"
+        options={<WidgetMoveOption>Move or resize</WidgetMoveOption>}
+      >
+        <Placeholder />
+      </Widget>
+      <Widget {...args} title="No options" options={undefined}>
         <Placeholder />
       </Widget>
     </Box>
