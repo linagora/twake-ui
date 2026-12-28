@@ -1,0 +1,15 @@
+{
+  "Widget": {
+    "more": "Thêm",
+    "move": "Di chuyển",
+    "manage": "Quản lý",
+    "remove": "Gỡ bỏ",
+    "confirm": {
+      "title": "Gỡ bỏ widget này?",
+      "content": "Widget này sẽ được gỡ khỏi trang chủ của bạn.",
+      "cancel": "Hủy",
+      "remove": "Gỡ bỏ"
+    },
+    "filteredBy": "Chỉ hiển thị: %{filters}"
+  }
+}

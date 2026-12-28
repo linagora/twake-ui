@@ -107,3 +107,31 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Camille Moussu (front-end developer), 2026-12-17, [#310](https://github.com/linagora/twake-ui/pull/310), after testing the event dialogs of Calendar ([linagora/twake-calendar-frontend#2330](https://github.com/linagora/twake-calendar-frontend/pull/2330)): a moved dialog left the window when its form grew.
 - Why: the user chose where the dialog sits; a jump back to the centre would undo that choice.
 - Scope: `Dialog` and every dialog built on it, desktop.
+
+## 2026-12-28, [Architecture] Widget is a container, the app owns its content
+
+- Decision: `Widget` draws the header, the move mode and the confirmation of a removal; its content comes from the app, and so does the `action` of the header, a button that opens the app in a new tab or anything else. Dragging its corner in move mode resizes it step by step on a `grid` (columns of 247px, gaps of 19px and rows of 24px by default). It has 4 sizes, 1 to 4 columns, from `minSpan`; its height goes from the one of its content, measured at the new width, to `maxHeight`. The height of a size is set as a `min-height`, so that a widget whose content grows does too; a content that should scroll says from which height. `moving` and `size` can be controlled.
+- Decided by: the requests for the component, 2026-12-28, for the confirmation and a resize that behave as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf), a customizable button in the header, 4 sizes, and a smallest height that comes from the content; agent (session of the component) for the props, to be confirmed.
+- Why: the settings, the data and the filters belong to the app. A widget cut below its content would hide a part of it.
+- Scope: `Widget`.
+
+## 2026-12-28, [Architecture] A board places the widgets, the app keeps their order
+
+- Decision: `WidgetBoard` places the widgets, each on the highest free spot of 1 to 4 columns, and lets them be dragged to be reordered; it needs no drag library. The app owns the order and the sizes, that it gets once a widget is dropped or resized. Move mode is shared by the widgets of a board; a widget out of a board is only resized.
+- Decided by: the request, 2026-12-28, for a move mode that moves and resizes as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf); agent (session of the component) for the props, to be confirmed.
+- Why: a widget cannot be moved without moving the others, so this belongs to a board.
+- Scope: `WidgetBoard`, `Widget`.
+
+## 2026-12-28, [Architecture] The menu of a widget has no option of its own
+
+- Decision: the app passes all the options of the menu as `options`, taking `WidgetMoveOption`, `WidgetManageOption` and `WidgetRemoveOption` from the library and wrapping the others in `WidgetOption`; they reach the widget through a context, and there is no menu without them. "Manage" only calls its `onClick`.
+- Decided by: the request, 2026-12-28, for a menu without default options, with the common ones exported and a wrapper for the custom ones; agent (session of the component) for the props, to be confirmed.
+- Why: the options change from an app to another, and so does their order.
+- Scope: `Widget`, `WidgetOption` and the options built on it.
+
+## 2026-12-28, [Architecture] The manage dialog of a widget is only a frame
+
+- Decision: `WidgetManageDialog` is not tied to `Widget`: the app renders it. It draws the title, the buttons, the form and the preview. The app passes its fields as `children` and a `Widget` as `preview`, and keeps the settings being edited in one state that both read; the dialog knows nothing of the settings.
+- Decided by: the requests, 2026-12-28, for a manage dialog that is not tied to the widget, with the fields left to the app; agent (session of the component) for the props, to be confirmed.
+- Why: an app may manage a widget its own way, with more or fewer fields than the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf). A state shared through React needs no contract between the fields and the preview.
+- Scope: `WidgetManageDialog`.

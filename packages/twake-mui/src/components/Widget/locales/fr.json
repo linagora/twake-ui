@@ -1,0 +1,15 @@
+{
+  "Widget": {
+    "more": "Plus",
+    "move": "Déplacer",
+    "manage": "Gérer",
+    "remove": "Retirer",
+    "confirm": {
+      "title": "Retirer ce widget ?",
+      "content": "Ce widget sera retiré de votre accueil.",
+      "cancel": "Annuler",
+      "remove": "Retirer"
+    },
+    "filteredBy": "Affiche uniquement : %{filters}"
+  }
+}

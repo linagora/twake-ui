@@ -1,0 +1,15 @@
+{
+  "Widget": {
+    "more": "Altro",
+    "move": "Sposta",
+    "manage": "Gestisci",
+    "remove": "Rimuovi",
+    "confirm": {
+      "title": "Rimuovere questo widget?",
+      "content": "Questo widget verrà rimosso dalla tua home.",
+      "cancel": "Annulla",
+      "remove": "Rimuovi"
+    },
+    "filteredBy": "Mostra solo: %{filters}"
+  }
+}

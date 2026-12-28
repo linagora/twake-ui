@@ -1,0 +1,15 @@
+{
+  "Widget": {
+    "more": "More",
+    "move": "Move",
+    "manage": "Manage",
+    "remove": "Remove",
+    "confirm": {
+      "title": "Remove this widget?",
+      "content": "This widget will be removed from your home.",
+      "cancel": "Cancel",
+      "remove": "Remove"
+    },
+    "filteredBy": "Only showing: %{filters}"
+  }
+}
