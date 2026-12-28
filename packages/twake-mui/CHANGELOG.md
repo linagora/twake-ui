@@ -1,3 +1,17 @@
+# @linagora/twake-mui [23.6.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.5.1...@linagora/twake-mui@23.6.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **twake-mui:** Center the texts of the empty member card ([184276f](https://github.com/linagora/twake-ui/commit/184276fd0bd043dc876ca075c1067e2104b62462))
+* **twake-mui:** Keep the width of the send button beside picked members ([805b444](https://github.com/linagora/twake-ui/commit/805b4446e1f74c808285ad0723a5fff6c4e5bd71))
+
+
+### Features
+
+* **twake-mui:** Make the empty member card taller on mobile ([4f9bbc9](https://github.com/linagora/twake-ui/commit/4f9bbc94854fb9743aa22f5b8eb8c295a841bcfe))
+* **twake-mui:** Put the send button under the field on mobile ([5fb942f](https://github.com/linagora/twake-ui/commit/5fb942f3933a4e3e8e829a9e05579ce3464b5ff6))
+
 ## @linagora/twake-mui [23.5.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.5.0...@linagora/twake-mui@23.5.1) (2026-12-18)
 
 
