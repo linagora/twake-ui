@@ -114,3 +114,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: the requests for the component, 2026-12-28, for the confirmation and a resize that behave as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf), a customizable button in the header, 4 sizes, and a smallest height that comes from the content; agent (session of the component) for the props, to be confirmed.
 - Why: the settings, the data and the filters belong to the app. A widget cut below its content would hide a part of it.
 - Scope: `Widget`.
+
+## 2026-12-28, [Architecture] A board places the widgets, the app keeps their order
+
+- Decision: `WidgetBoard` places the widgets, each on the highest free spot of 1 to 4 columns, and lets them be dragged to be reordered; it needs no drag library. The app owns the order and the sizes, that it gets once a widget is dropped or resized. Move mode is shared by the widgets of a board; a widget out of a board is only resized.
+- Decided by: the request, 2026-12-28, for a move mode that moves and resizes as in the [Twake UX prototype](https://claude.ai/artifact/MuGeRYCUvVXz6zffbVi5uf); agent (session of the component) for the props, to be confirmed.
+- Why: a widget cannot be moved without moving the others, so this belongs to a board.
+- Scope: `WidgetBoard`, `Widget`.

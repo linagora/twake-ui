@@ -1,10 +1,11 @@
 import { Box, Button, IconButton } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import React from 'react'
+import React, { useState } from 'react'
 import { action } from 'storybook/actions'
 
 import { CalendarApp, Icon, Openwith, Plus } from '@linagora/twake-icons'
 
+import WidgetBoard from '../WidgetBoard/index.js'
 import Widget, { WidgetProps, WidgetSize } from './index.js'
 
 const openButton = (
@@ -76,6 +77,87 @@ const filters = [
 ]
 type Story = StoryObj<typeof Widget>
 
+type ManagedWidgetProps = WidgetProps & {
+  initialTitle: string
+  initialSize: WidgetSize
+}
+
+// What an app does: it keeps the size
+const ManagedWidget = ({
+  initialTitle,
+  initialSize,
+  ...props
+}: ManagedWidgetProps): React.ReactElement => {
+  const [size, setSize] = useState(initialSize)
+
+  return (
+    <Widget
+      {...props}
+      title={initialTitle}
+      size={size}
+      onSizeChange={newSize => {
+        setSize(newSize)
+        props.onSizeChange?.(newSize)
+      }}
+    >
+      <Placeholder />
+    </Widget>
+  )
+}
+
+const boardWidgets: Record<string, { title: string; size: WidgetSize }> = {
+  events: { title: 'Upcoming events', size: { span: 2, height: 300 } },
+  emails: { title: 'Emails', size: { span: 1, height: 276 } },
+  tasks: { title: 'Tasks', size: { span: 1, height: 420 } },
+  notes: { title: 'Notes', size: { span: 1, height: 276 } },
+  drive: { title: 'Drive', size: { span: 1, height: 276 } }
+}
+
+// In move mode: drag the widgets to reorder them, their corner to resize
+const BoardComponent = (props: WidgetProps): React.ReactElement => {
+  const [order, setOrder] = useState(Object.keys(boardWidgets))
+  const [moving, setMoving] = useState(false)
+
+  return (
+    <>
+      <Button
+        variant="contained"
+        sx={{ marginBottom: 3 }}
+        onClick={() => setMoving(true)}
+      >
+        Move the widgets
+      </Button>
+      <WidgetBoard
+        order={order}
+        moving={moving}
+        onOrderChange={newOrder => {
+          setOrder(newOrder)
+          action('orderChange')(newOrder)
+        }}
+        onMovingChange={value => {
+          setMoving(value)
+          action('movingChange')(value)
+        }}
+        renderWidget={id => (
+          <ManagedWidget
+            {...props}
+            initialTitle={boardWidgets[id].title}
+            initialSize={boardWidgets[id].size}
+            onRemove={() => {
+              setOrder(prev => prev.filter(other => other !== id))
+              props.onRemove?.()
+            }}
+          />
+        )}
+      />
+    </>
+  )
+}
+
+export const Board: Story = {
+  render: args => <BoardComponent {...args} />
+}
+
 // The content makes it taller
 const smallest: WidgetSize = { span: 1, height: 0 }
 
@@ -92,7 +174,7 @@ const eventStyle = {
   backgroundColor: 'background.paper'
 }
 
-// Drag the corner: the first widget stops at the height of its text,
+// Move and drag the corner: the first widget stops at the height of its text,
 // taller when it is narrow. The list of the second one scrolls from 120px
 const ContentHeightComponent = (props: WidgetProps): React.ReactElement => (
   <Box
@@ -103,7 +185,7 @@ const ContentHeightComponent = (props: WidgetProps): React.ReactElement => (
       gap: '19px'
     }}
   >
-    <Widget {...props} moving title="Whole content" defaultSize={smallest}>
+    <Widget {...props} title="Whole content" defaultSize={smallest}>
       <Box sx={{ display: 'grid', gap: 1 }}>
         {events.map(event => (
           <Box key={event} sx={eventStyle}>
@@ -112,7 +194,7 @@ const ContentHeightComponent = (props: WidgetProps): React.ReactElement => (
         ))}
       </Box>
     </Widget>
-    <Widget {...props} moving title="Scrolling list" defaultSize={smallest}>
+    <Widget {...props} title="Scrolling list" defaultSize={smallest}>
       <Box sx={{ flex: '1 1 120px', overflow: 'auto' }}>
         <Box sx={{ display: 'grid', gap: 1 }}>
           {events.map(event => (
@@ -180,13 +262,5 @@ export const Screenshot: Story = {
         <Placeholder />
       </Widget>
     </Box>
-  )
-}
-
-export const Default: Story = {
-  render: args => (
-    <Widget {...args} defaultSize={{ span: 2, height: 276 }}>
-      <Placeholder />
-    </Widget>
   )
 }

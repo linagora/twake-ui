@@ -7,6 +7,7 @@ import React, {
   ReactNode,
   forwardRef,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useRef,
@@ -17,9 +18,10 @@ import { Dash, Icon, ResizeCorner } from '@linagora/twake-icons'
 import { useExtendI18n, useI18n } from 'twake-i18n'
 
 import ConfirmDialog from '../Dialogs/ConfirmDialog.js'
+import { WidgetBoardContext } from '../WidgetBoard/context.js'
 import WidgetHeader from './WidgetHeader.js'
 import { locales } from './locales/index.js'
-import { getWidth } from './resize.js'
+import { MAX_SPAN, getWidth } from './resize.js'
 import {
   Actions,
   Content,
@@ -45,7 +47,10 @@ export interface WidgetProps
    * instance. The widget only sizes the icon buttons
    */
   action?: ReactNode
-  /** Move mode: the widget shakes and its corner resizes it */
+  /**
+   * Move mode: the widget is resized and, on a `WidgetBoard`, dragged. The one
+   * of its board by default
+   */
   moving?: boolean
   /** Called when move mode is left (Escape, click outside) */
   onMovingChange?: (moving: boolean) => void
@@ -62,7 +67,7 @@ export interface WidgetProps
   sx?: SxProps<Theme>
 }
 
-/** Container of a home widget: header, move mode and resize. The app owns the content */
+/** Container of a home widget: header, move mode and resize. The app owns the content, and a `WidgetBoard` places the widgets */
 const Widget = forwardRef<HTMLElement, WidgetProps>(
   (
     {
@@ -70,7 +75,7 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
       icon,
       badge,
       action,
-      moving = false,
+      moving: movingProp,
       onMovingChange,
       size: sizeProp,
       defaultSize,
@@ -95,29 +100,42 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
     const innerRef = useRef<HTMLDivElement>(null)
     const rootRef = useRef<HTMLElement>(null)
     const handleRef = useForkRef(ref, rootRef)
+    const board = useContext(WidgetBoardContext)
+    const columns = board?.columns ?? MAX_SPAN
     const { size, grid, isResizing, handleProps } = useWidgetResize(
       rootRef,
       innerRef,
       {
         size: sizeProp,
-        defaultSize,
+        // On a board, the widget has to have a width
+        defaultSize:
+          defaultSize ??
+          (board ? { span: minSpan ?? 1, height: 0 } : undefined),
         minSpan,
         maxHeight,
-        grid: gridProp,
+        grid: gridProp ?? board?.grid,
         onSizeChange,
         onResizeEnd
-      }
+      },
+      columns
     )
     const sizeStyle = size && {
-      width: getWidth(size.span, grid),
+      width: getWidth(Math.min(size.span, columns), grid),
       // Not `height`: a widget is never shorter than its content
       minHeight: size.height
     }
+    const moving = movingProp ?? board?.moving ?? false
 
     const leave = useCallback(() => {
       onMovingChange?.(false)
     }, [onMovingChange])
-    useLeaveMoving(moving && !isResizing, leave)
+    // A board leaves move mode for all its widgets
+    useLeaveMoving(moving && !isResizing && !board, leave)
+
+    const setBoardResizing = board?.setResizing
+    useEffect(() => {
+      setBoardResizing?.(isResizing)
+    }, [isResizing, setBoardResizing])
 
     // React 18 and 19 do not take the same value for an `inert` prop
     useEffect(() => {
@@ -137,6 +155,8 @@ const Widget = forwardRef<HTMLElement, WidgetProps>(
           {...props}
           moving={moving}
           resizing={isResizing}
+          dragging={board?.isDragging}
+          onBoard={!!board}
           className={cx(ROOT_CLASS, className)}
           style={{ ...style, ...sizeStyle }}
         >

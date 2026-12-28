@@ -11,11 +11,13 @@ const popIn = keyframes`
 
 export const Root = styled('section', {
   shouldForwardProp: prop =>
-    !['moving', 'resizing', 'sx'].includes(String(prop))
+    !['moving', 'resizing', 'dragging', 'onBoard', 'sx'].includes(String(prop))
 })<{
   moving?: boolean
   resizing?: boolean
-}>(({ theme, moving, resizing }) => ({
+  dragging?: boolean
+  onBoard?: boolean
+}>(({ theme, moving, resizing, dragging, onBoard }) => ({
   position: 'relative',
   display: 'flex',
   flexDirection: 'column',
@@ -24,8 +26,10 @@ export const Root = styled('section', {
   color: theme.vars.palette.text.primary,
   backgroundColor: theme.alpha(theme.vars.palette.background.paper, 0.8),
   backdropFilter: 'blur(10px)',
-  transition:
-    'width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), min-height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease',
+  // A board places the widgets from their size, so it has to be the final one
+  transition: onBoard
+    ? 'scale 0.2s ease, box-shadow 0.2s ease'
+    : 'width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), min-height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease',
   ...(moving && {
     cursor: 'grab',
     animation: `${jiggle} 0.26s ease-in-out infinite alternate`,
@@ -36,6 +40,12 @@ export const Root = styled('section', {
   ...(resizing && {
     zIndex: 1,
     boxShadow: theme.vars.shadows[8],
+    '&, &:nth-of-type(even)': { animation: 'none' }
+  }),
+  ...(dragging && {
+    cursor: 'grabbing',
+    scale: '1.04',
+    boxShadow: theme.vars.shadows[12],
     '&, &:nth-of-type(even)': { animation: 'none' }
   })
 }))
