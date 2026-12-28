@@ -9,7 +9,10 @@ export interface ListItemTextProps extends Omit<MuiListItemTextProps, 'ref'> {
 }
 
 const showTitleIfCut = (text: HTMLElement): void => {
-  if (text.scrollWidth > text.clientWidth) {
+  if (
+    text.scrollWidth > text.clientWidth ||
+    text.scrollHeight > text.clientHeight
+  ) {
     text.title = text.textContent ?? ''
   } else {
     text.removeAttribute('title')

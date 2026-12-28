@@ -119,4 +119,42 @@ describe('ListItemText', () => {
 
     expect(primary.title).toBe('Own title')
   })
+
+  const clamp = (lines: number, lineHeight?: number): object => ({
+    sx: {
+      display: '-webkit-box',
+      WebkitLineClamp: lines,
+      WebkitBoxOrient: 'vertical',
+      overflow: 'hidden',
+      lineHeight
+    }
+  })
+
+  it('shows a text cut over several lines in full on hover', async () => {
+    render(
+      <Item
+        primary={`${LONG} ${LONG}`}
+        ellipsis={false}
+        slotProps={{ primary: clamp(2), secondary: clamp(2) }}
+      />
+    )
+    const [primary] = screen.getAllByText(`${LONG} ${LONG}`)
+    await userEvent.hover(primary)
+
+    expect(primary.title).toBe(`${LONG} ${LONG}`)
+  })
+
+  it('gives no title to a text of one line, whatever its line height', async () => {
+    render(
+      <Item
+        primary="Archive"
+        ellipsis={false}
+        slotProps={{ primary: clamp(2, 1.9), secondary: clamp(2, 1.9) }}
+      />
+    )
+    const [primary] = screen.getAllByText('Archive')
+    await userEvent.hover(primary)
+
+    expect(primary.hasAttribute('title')).toBe(false)
+  })
 })
