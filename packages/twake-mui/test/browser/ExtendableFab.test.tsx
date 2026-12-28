@@ -89,6 +89,26 @@ const emulateReducedMotion = async (
   })
 }
 
+/** The left button of the mouse, at a point of an element of the test frame */
+const mouse = async (
+  type: 'mousePressed' | 'mouseMoved' | 'mouseReleased',
+  element: Element,
+  { x, y }: { x: number; y: number }
+): Promise<void> => {
+  // CDP counts from the page around the frame of the test, which it may scale
+  const frame = (window.frameElement as Element).getBoundingClientRect()
+  const scale = frame.width / window.innerWidth
+  const box = element.getBoundingClientRect()
+  await cdp().send('Input.dispatchMouseEvent', {
+    type,
+    x: frame.left + (box.left + x) * scale,
+    y: frame.top + (box.top + y) * scale,
+    button: 'left',
+    buttons: type === 'mouseReleased' ? 0 : 1,
+    clickCount: 1
+  })
+}
+
 afterEach(async () => {
   cleanup()
   await emulateReducedMotion('no-preference')
@@ -105,18 +125,24 @@ describe('ExtendableFab', () => {
     const thumb = { x: (width + list.clientWidth) / 2, y: 24 }
     expect(width - list.clientWidth).toBeGreaterThan(0)
 
-    await userEvent.dragAndDrop(list, list, {
-      sourcePosition: thumb,
-      targetPosition: { x: thumb.x, y: 150 }
-    })
+    // The thumb stays held until the button folds: released at once, as by
+    // dragAndDrop, the pointer can be up before the browser sends the scroll
+    // event, and the Fab then takes it for a list that scrolls itself
+    const target = { x: thumb.x, y: 150 }
+    await mouse('mousePressed', list, thumb)
+    try {
+      await mouse('mouseMoved', list, target)
+      await expect
+        .poll(() => {
+          const { width, height } = button.getBoundingClientRect()
+          return width - height
+        })
+        .toBe(0)
+    } finally {
+      await mouse('mouseReleased', list, target)
+    }
 
     expect(list.scrollTop).toBeGreaterThan(0)
-    await expect
-      .poll(() => {
-        const { width, height } = button.getBoundingClientRect()
-        return width - height
-      })
-      .toBe(0)
   })
 
   it('keeps the icon apart from the label in a right-to-left page', () => {
