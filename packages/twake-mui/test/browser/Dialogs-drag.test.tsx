@@ -4,11 +4,14 @@ import React from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
+import { I18n } from 'twake-i18n'
+
 import Dialog from '../../src/components/Dialog/index.js'
 import DialogDragHandle from '../../src/components/Dialog/DialogDragHandle.js'
 import ConfirmDialog from '../../src/components/Dialogs/ConfirmDialog.js'
 import IllustrationDialog from '../../src/components/Dialogs/IllustrationDialog.js'
 import StandardDialog from '../../src/components/Dialogs/StandardDialog.js'
+import PersonalizeDialog from '../../src/components/PersonalizeDialog/index.js'
 import { theme } from '../../src/lib/theme'
 
 // Real Chromium and a real mouse: the dialogs built on Dialog
@@ -113,6 +116,22 @@ it('drags an illustration without the native drag of its image', async () => {
     x: -60,
     y: 20
   })
+})
+
+it('moves a draggable PersonalizeDialog by its title', async () => {
+  const paper = await show(
+    <I18n lang="en" dictRequire={() => ({})}>
+      <PersonalizeDialog
+        title="Title"
+        steps={[{ id: 'a', title: 'A', description: 'About', content: null }]}
+        seen={[]}
+        draggable
+        onSeen={vi.fn()}
+      />
+    </I18n>
+  )
+
+  expect(await drag(paper)).toEqual({ x: -60, y: 20 })
 })
 
 it('does not move a small dialog on mobile', async () => {

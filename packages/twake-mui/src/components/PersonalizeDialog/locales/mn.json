@@ -1,0 +1,8 @@
+{
+  "PersonalizeDialog": {
+    "step": "%{total}-н %{current}-р алхам",
+    "back": "Буцах",
+    "next": "Дараах",
+    "done": "Болсон"
+  }
+}
